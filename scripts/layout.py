@@ -84,7 +84,7 @@ def check(text: str, mode: str, max_width: int | None = None) -> list[dict]:
                 continue
             if len(a.strip()) >= c["wrap_min_chars"] and not TERMINAL.search(a):
                 hits.append(_hit(start + k, "LAY-WRAP-001", "mid", a.strip()[-12:] + " ⏎ " + b.strip()[:6],
-                                 "줄 중간에서 문장이 끊김. 줄바꿈을 지워 이어 붙이거나, 의미 단위(문장·구)에서 끊는다. 글자수 제한 칸이면 문장을 줄여 한 줄에 맞춘다"))
+                                 "줄 중간에서 문장이 끊김. 줄바꿈을 삭제하고 이어 붙이거나, 의미 단위(문장·구)에서 끊는다. 글자수 제한 칸이면 문장을 줄여 한 줄에 맞춘다"))
         if not prose:
             continue
         joined = " ".join(l.strip() for l in prose)
@@ -143,6 +143,6 @@ def check(text: str, mode: str, max_width: int | None = None) -> list[dict]:
         for i, l in enumerate(lines, 1):
             if not l.lstrip().startswith("|") and width(l) > max_width:
                 hits.append(_hit(i, "LAY-WIDTH-001", "mid", l.strip()[:20],
-                                 f"{width(l)}칸으로 제한 {max_width}칸 초과 (한글 2칸). 줄바뀜이 생기므로 문장을 줄이거나 의미 단위로 나눈다"))
+                                 f"{width(l)}칸으로 제한 {max_width}칸을 넘음 (한글 2칸). 넘친 부분이 다음 줄로 밀리므로 문장을 줄이거나 의미 단위로 나눈다"))
     hits.sort(key=lambda h: (h["line"], h["rule"]))
     return hits
