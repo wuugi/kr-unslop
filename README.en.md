@@ -24,19 +24,27 @@ The skill only works on Korean text. Rule names, examples and most comments are 
 
 ### Claude Code (CLI, VS Code extension)
 
-Claude Code recognizes a skill by its folder name, so name the folder `kr-unslop`.
+Claude Code recognizes a skill by its folder name, so name the folder `kr-unslop`. The repository is public, so these commands work as they are. You need Python 3.9 or later and git.
 
 ```bash
 # macOS / Linux
-git clone <repository URL> ~/.claude/skills/kr-unslop
-
-# Windows (PowerShell)
-git clone <repository URL> "$env:USERPROFILE\.claude\skills\kr-unslop"
-
+git clone https://github.com/wuugi/kr-unslop.git ~/.claude/skills/kr-unslop
 pip install -r ~/.claude/skills/kr-unslop/requirements.txt
 ```
 
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/wuugi/kr-unslop.git "$env:USERPROFILE\.claude\skills\kr-unslop"
+pip install -r "$env:USERPROFILE\.claude\skills\kr-unslop\requirements.txt"
+```
+
 Restart Claude Code, then call it with `/kr-unslop`. Claude also uses it on requests such as "이 보고서 AI 말투 고쳐줘" ("fix the AI tone in this report").
+
+To get the latest rules, pull in the skill folder:
+
+```bash
+git -C ~/.claude/skills/kr-unslop pull
+```
 
 To keep editing rules in a working folder, link that folder instead of cloning:
 
@@ -47,7 +55,12 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\kr-unslop" -T
 
 ### claude.ai (web and desktop app)
 
-1. Get the package `dist/kr-unslop.skill` (a zip file). See "Packaging" to build a new one.
+1. Download the package `kr-unslop.skill` (a zip file) from the [latest release](https://github.com/wuugi/kr-unslop/releases/latest), or from the command line with either of these. See "Packaging" to build it yourself.
+
+   ```bash
+   gh release download --repo wuugi/kr-unslop --pattern kr-unslop.skill
+   curl -L -O https://github.com/wuugi/kr-unslop/releases/latest/download/kr-unslop.skill
+   ```
 2. The skill runs Python scripts, so turn on Code execution in claude.ai → Settings → Capabilities.
 3. On the same page, go to Skills → Upload skill and upload `kr-unslop.skill`. If the extension is not accepted, rename it to `kr-unslop.zip`.
 

@@ -12,19 +12,27 @@
 
 ### Claude Code (CLI, VS Code 확장)
 
-Claude Code는 스킬 폴더 이름으로 스킬을 인식하므로, 폴더 이름을 `kr-unslop`으로 지정합니다.
+Claude Code는 스킬 폴더 이름으로 스킬을 인식하므로, 폴더 이름을 `kr-unslop`으로 지정합니다. 저장소가 공개되어 있어 아래 명령으로 바로 내려받을 수 있습니다. Python 3.9 이상과 git이 필요합니다.
 
 ```bash
 # macOS / Linux
-git clone <이 저장소 URL> ~/.claude/skills/kr-unslop
-
-# Windows (PowerShell)
-git clone <이 저장소 URL> "$env:USERPROFILE\.claude\skills\kr-unslop"
-
+git clone https://github.com/wuugi/kr-unslop.git ~/.claude/skills/kr-unslop
 pip install -r ~/.claude/skills/kr-unslop/requirements.txt
 ```
 
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/wuugi/kr-unslop.git "$env:USERPROFILE\.claude\skills\kr-unslop"
+pip install -r "$env:USERPROFILE\.claude\skills\kr-unslop\requirements.txt"
+```
+
 설치 후 Claude Code를 재시작하면 `/kr-unslop`으로 호출할 수 있습니다. "이 보고서 AI 말투 고쳐줘"처럼 요청해도 Claude가 이 스킬을 사용합니다.
+
+최신 규칙으로 갱신하려면 스킬 폴더에서 `git pull`을 실행합니다.
+
+```bash
+git -C ~/.claude/skills/kr-unslop pull
+```
 
 작업 폴더에서 규칙을 계속 수정하려면 clone 대신 작업 폴더를 스킬 경로에 연결합니다.
 
@@ -35,7 +43,12 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\kr-unslop" -T
 
 ### claude.ai (웹·데스크톱 앱)
 
-1. 업로드할 패키지 `dist/kr-unslop.skill`(zip 형식)을 준비합니다. 새로 만드는 방법은 아래 "패키징"을 참고해 주세요.
+1. 업로드할 패키지 `kr-unslop.skill`(zip 형식)을 [Releases](https://github.com/wuugi/kr-unslop/releases/latest)에서 내려받습니다. 명령줄로 받으려면 아래 중 하나를 실행합니다. 직접 만들려면 아래 "패키징"을 참고해 주세요.
+
+   ```bash
+   gh release download --repo wuugi/kr-unslop --pattern kr-unslop.skill
+   curl -L -O https://github.com/wuugi/kr-unslop/releases/latest/download/kr-unslop.skill
+   ```
 2. 스킬 안의 Python 스크립트를 실행하기 위해 claude.ai → 설정(Settings) → 기능(Capabilities)에서 코드 실행(Code execution)을 활성화합니다.
 3. 같은 화면의 스킬(Skills) → 스킬 업로드(Upload skill)에서 `kr-unslop.skill`을 업로드합니다. 확장자가 허용되지 않으면 파일 이름을 `kr-unslop.zip`으로 변경해 업로드합니다.
 
