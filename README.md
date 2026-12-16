@@ -10,7 +10,21 @@
 
 ## 설치
 
-### Claude Code (CLI, VS Code 확장)
+### Claude Code: 플러그인으로 설치 (권장)
+
+Claude Code에서 아래 두 명령을 실행하면 설치됩니다.
+
+```
+/plugin marketplace add wuugi/kr-unslop
+/plugin install kr-unslop@kr-unslop
+```
+
+- 호출 이름은 `/kr-unslop:kr-unslop`입니다. "이 보고서 AI 말투 고쳐줘"처럼 요청해도 Claude가 이 스킬을 사용합니다.
+- 스크립트 실행에 Python 3.9 이상과 PyYAML이 필요합니다. 플러그인 설치는 PyYAML을 설치하지 않으므로 `pip install pyyaml`을 별도로 실행합니다.
+- **자동 갱신**: 제3자 마켓플레이스는 기본값이 꺼짐입니다. `/plugin` → Marketplaces 탭에서 `kr-unslop`을 선택하고 자동 갱신(auto-update)을 켜면, Claude Code가 대화형 세션의 첫 메시지 이후 최대 10분 안에 최신 커밋을 확인해 갱신합니다. 갱신 내용은 `/reload-plugins` 실행 또는 다음 실행부터 적용됩니다.
+- 수동 갱신은 `claude plugin marketplace update kr-unslop` 다음에 `claude plugin update kr-unslop@kr-unslop`을 실행합니다.
+
+### Claude Code: git clone으로 설치 (수동)
 
 Claude Code는 스킬 폴더 이름으로 스킬을 인식하므로, 폴더 이름을 `kr-unslop`으로 지정합니다. 저장소가 공개되어 있어 아래 명령으로 바로 내려받을 수 있습니다. Python 3.9 이상과 git이 필요합니다.
 

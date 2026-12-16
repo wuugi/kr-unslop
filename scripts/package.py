@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "kr-unslop"
-SKIP_DIRS = {"evals", "dist", ".git", "__pycache__", ".claude"}
+SKIP_DIRS = {"evals", "dist", ".git", "__pycache__", ".claude", ".claude-plugin"}
 
 
 def files():

@@ -22,7 +22,21 @@ The skill only works on Korean text. Rule names, examples and most comments are 
 
 ## Installation
 
-### Claude Code (CLI, VS Code extension)
+### Claude Code: install as a plugin (recommended)
+
+Run these two commands in Claude Code.
+
+```
+/plugin marketplace add wuugi/kr-unslop
+/plugin install kr-unslop@kr-unslop
+```
+
+- Call it with `/kr-unslop:kr-unslop`. Claude also uses it on requests such as "이 보고서 AI 말투 고쳐줘" ("fix the AI tone in this report").
+- The scripts need Python 3.9 or later and PyYAML. The plugin install does not install PyYAML, so run `pip install pyyaml` yourself.
+- **Auto-update** is off by default for third-party marketplaces. Open `/plugin` → Marketplaces, select `kr-unslop`, and turn on auto-update. Claude Code then checks for new commits within 10 minutes after the first message of an interactive session. Updates take effect after `/reload-plugins` or on the next launch.
+- To update by hand, run `claude plugin marketplace update kr-unslop`, then `claude plugin update kr-unslop@kr-unslop`.
+
+### Claude Code: install with git clone (manual)
 
 Claude Code recognizes a skill by its folder name, so name the folder `kr-unslop`. The repository is public, so these commands work as they are. You need Python 3.9 or later and git.
 

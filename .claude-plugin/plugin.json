@@ -1,0 +1,8 @@
+{
+  "name": "kr-unslop",
+  "description": "한국어 업무 문서의 AI slop을 규칙 파일과 스크립트로 점검·교정합니다.",
+  "author": { "name": "wuugi" },
+  "homepage": "https://github.com/wuugi/kr-unslop",
+  "repository": "https://github.com/wuugi/kr-unslop",
+  "license": "UNLICENSED"
+}
