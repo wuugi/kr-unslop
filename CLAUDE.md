@@ -81,3 +81,18 @@ k_unslop/
 1. /deep-research로 5개 모드 어투 조사 → `research/`
 2. 테스트 문서 생성 → 사용자 지적 → `samples/`에 기록
 3. /skill-creator로 SKILL.md·rules·scripts 골격 생성
+
+## 릴리스 규칙 (사용자 확정, 2026-12-16)
+사용자는 `update.py`로 GitHub의 **최신 릴리스 태그**와 로컬 `VERSION`을 비교해 새 버전을 안다. `main`에 푸시만 하면 알림이 나가지 않는다. 그래서 스킬 동작이 바뀌면 버전 올리기와 릴리스를 한 묶음으로 처리한다.
+
+- **릴리스 대상**: `rules/`, `scripts/`, `SKILL.md`, `requirements.txt`가 바뀐 경우. README·samples·research만 바뀌면 릴리스하지 않는다.
+- **버전 규칙** (SemVer): 규칙 추가·수정·오탐 수정 = patch (0.2.0 → 0.2.1), 모드·명령·스크립트 기능 추가 = minor, 호출 방식이나 규칙 형식의 호환이 깨지면 major.
+- **절차** (사용자가 규칙 반영을 요청하면 6번까지 끝낸다. "릴리스하지 말고"라고 하면 3~6번을 생략한다):
+  1. `py tests/test_rules.py`와 `py tests/test_update.py`가 모두 `OK`인지 확인한다. 실패하면 중단한다.
+  2. `VERSION`을 새 버전으로 올린다 (예: `0.2.1`, `v` 접두사 없음).
+  3. `py scripts/package.py`로 `dist/kr-unslop.skill`을 다시 만든다.
+  4. 변경 파일과 `VERSION`을 함께 커밋하고 푸시한다. 커밋 메시지는 `release: v0.2.1 — <변경 요약>`으로 쓴다.
+  5. `gh release create v0.2.1 dist/kr-unslop.skill --title "kr-unslop v0.2.1" --notes "<변경한 규칙 id와 요약>"`로 릴리스한다. 태그는 `VERSION` 값 앞에 `v`를 붙인 것과 같아야 한다.
+  6. `py scripts/update.py check`가 `UP_TO_DATE <새 버전>`을 출력하는지 확인하고, 릴리스 URL을 사용자에게 알린다.
+- **금지**: `VERSION`만 올리고 릴리스를 만들지 않는 푸시, 푸시하지 않은 커밋으로 릴리스 만들기, 태그와 `VERSION`이 다른 릴리스.
+- **알아둘 점**: `update.py`가 없는 v0.1.0 설치본은 한 번 직접 다시 설치해야 한다. claude.ai에 올린 스킬은 새 `kr-unslop.skill`을 다시 업로드해야 한다.

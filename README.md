@@ -10,21 +10,7 @@
 
 ## 설치
 
-### Claude Code: 플러그인으로 설치 (권장)
-
-Claude Code에서 아래 두 명령을 실행하면 설치됩니다.
-
-```
-/plugin marketplace add wuugi/kr-unslop
-/plugin install kr-unslop@kr-unslop
-```
-
-- 호출 이름은 `/kr-unslop:kr-unslop`입니다. "이 보고서 AI 말투 고쳐줘"처럼 요청해도 Claude가 이 스킬을 사용합니다.
-- 스크립트 실행에 Python 3.9 이상과 PyYAML이 필요합니다. 플러그인 설치는 PyYAML을 설치하지 않으므로 `pip install pyyaml`을 별도로 실행합니다.
-- **자동 갱신**: 제3자 마켓플레이스는 기본값이 꺼짐입니다. `/plugin` → Marketplaces 탭에서 `kr-unslop`을 선택하고 자동 갱신(auto-update)을 활성화하면, Claude Code가 대화형 세션의 첫 메시지 이후 최대 10분 안에 최신 커밋을 확인해 갱신합니다. 갱신 내용은 `/reload-plugins` 실행 또는 다음 실행부터 적용됩니다.
-- 수동 갱신은 `claude plugin marketplace update kr-unslop` 다음에 `claude plugin update kr-unslop@kr-unslop`을 실행합니다.
-
-### Claude Code: git clone으로 설치 (수동)
+### Claude Code (CLI, VS Code 확장)
 
 Claude Code는 스킬 폴더 이름으로 스킬을 인식하므로, 폴더 이름을 `kr-unslop`으로 지정합니다. 저장소가 공개되어 있어 아래 명령으로 바로 내려받을 수 있습니다. Python 3.9 이상과 git이 필요합니다.
 
@@ -42,11 +28,16 @@ pip install -r "$env:USERPROFILE\.claude\skills\kr-unslop\requirements.txt"
 
 설치 후 Claude Code를 재시작하면 `/kr-unslop`으로 호출할 수 있습니다. "이 보고서 AI 말투 고쳐줘"처럼 요청해도 Claude가 이 스킬을 사용합니다.
 
-최신 규칙으로 갱신하려면 스킬 폴더에서 `git pull`을 실행합니다.
+#### 업데이트
 
-```bash
-git -C ~/.claude/skills/kr-unslop pull
-```
+Claude Code에서 `/kr-unslop update`를 실행하면 최신 릴리스를 확인하고, 새 버전이 있으면 승인을 받은 뒤 갱신합니다. 교정을 마칠 때도 하루 한 번 새 버전을 확인해 알려 주며, 자동으로 갱신하지는 않습니다.
+
+- `git clone`으로 설치한 경우 `git pull --ff-only`로 갱신합니다. 수정 중인 파일이 있으면 갱신하지 않습니다.
+- `.skill` 패키지를 풀어 설치한 경우 릴리스의 `kr-unslop.skill`로 파일을 덮어씁니다.
+- 터미널에서 직접 실행할 수도 있습니다: `python scripts/update.py check`, `python scripts/update.py apply`
+- 새 버전 알림은 GitHub 릴리스를 기준으로 합니다. `main`에 올라온 변경은 릴리스로 등록되기 전까지 알림이 나가지 않습니다.
+- `update` 명령이 없는 v0.1.0 설치본은 한 번 직접 다시 설치해야 합니다.
+- claude.ai에 업로드한 스킬은 이 명령으로 갱신되지 않습니다. 새 `kr-unslop.skill`을 다시 업로드합니다.
 
 작업 폴더에서 규칙을 계속 수정하려면 clone 대신 작업 폴더를 스킬 경로에 연결합니다.
 

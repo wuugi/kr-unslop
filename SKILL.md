@@ -19,6 +19,7 @@ compatibility: Python 3.9+ 와 PyYAML 필요 (scripts/scan.py, scripts/fix.py)
 /kr-unslop <mode> <파일 경로>                 # 파일로 줄 때
 /kr-unslop <mode> audit --- <본문>            # 점검만, 원문은 안 바꿈
 /kr-unslop <본문>                             # 목적 생략 → 글을 보고 고름
+/kr-unslop update                             # 새 버전 확인·갱신 (아래 '업데이트')
 ```
 
 `<mode>`는 아래 5개 전부 같은 방식으로 쓴다. `mail`만 되는 것이 아니다.
@@ -55,6 +56,20 @@ compatibility: Python 3.9+ 와 PyYAML 필요 (scripts/scan.py, scripts/fix.py)
 2. 단서가 둘 이상으로 갈리거나(예: 불릿 메일, 장표형 보고서) 하나도 없으면 **추측으로 진행하지 않고 먼저 사용자에게 묻는다.** 질문은 선택지 5개(필요하면 후보 2~3개만)와 각 근거를 한 번에 보여 주고, 사용자가 고르면 그 mode로 진행한다. 되물을 수 없는 환경이면 `general`로 진행하되 보고에 "mode 미확정, general로 처리"라고 적는다.
 3. mode를 규칙이 다르게 걸리는 모드로 잘못 고르면 엉뚱한 곳을 고친다(예: report의 '~함' 종결을 mail 기준으로 고침). 그래서 확신이 낮으면 묻는 쪽이 싸다.
 4. 사용자가 명시한 mode는 본문 단서와 달라도 따른다.
+
+## 업데이트
+
+`kr-unslop` 다음에 `update` 한 단어만 오면 교정이 아니라 업데이트 명령이다. 본문 교정이면 `update`가 첫 단어여도 `---`로 구분된 요청은 교정으로 읽는다.
+
+1. 새 버전 확인: `python scripts/update.py check` → 첫 단어가 `UPDATE_AVAILABLE`, `UP_TO_DATE`, `CHECK_FAILED` 중 하나다.
+2. `UPDATE_AVAILABLE`이면 현재 버전, 새 버전, 릴리스 주소를 보여 주고 **갱신해도 되는지 사용자에게 묻는다.** 승인 전에는 갱신하지 않는다.
+3. 승인하면 `python scripts/update.py apply`를 실행한다. `.git` 폴더가 있는 설치는 `git pull --ff-only`, 없는 설치(`.skill` 업로드·압축 해제)는 릴리스의 `kr-unslop.skill`로 덮어쓴다. 수정 중인 파일이 있으면 갱신하지 않고 알린다.
+4. 결과(`UPDATED a -> b` 또는 실패 사유)를 그대로 보고하고, 새 규칙은 다음 호출부터 적용된다고 알린다.
+5. `UP_TO_DATE`이면 현재 버전만 알린다. `CHECK_FAILED`이면 사유를 알리고 네트워크 확인 후 다시 시도하라고 안내한다.
+
+**교정 때의 알림**: 교정 결과를 보고한 뒤 `python scripts/update.py check --cached`를 한 번 실행한다. 하루 1회만 조회하고 실패하면 아무것도 출력하지 않는다. `UPDATE_AVAILABLE`이 나오면 보고 맨 끝에 한 줄만 덧붙인다 (예: `새 버전 0.3.0이 있습니다. /kr-unslop update로 갱신할 수 있습니다.`). 자동으로 갱신하지 않는다.
+
+claude.ai에 업로드한 스킬은 이 명령으로 갱신되지 않는다. 새 `kr-unslop.skill`을 다시 업로드해야 한다.
 
 ## 작업 순서
 
@@ -173,6 +188,7 @@ PYTHONIOENCODING=utf-8 python scripts/score.py <교정본> --before <원문> --m
 3. 같은 규칙이 2개 모드에서 확인되거나 사용자가 "모든 모드"라고 하면 `rules/common.yaml`로 올린다.
 4. 규칙의 `examples`(bad/good)와 지적 안 된 문장을 `tests/test_rules.py`에 넣고 `python tests/test_rules.py`가 `OK`인지 확인한다. 테스트는 bad는 잡고, good·accepted·수용된 문서 전체는 안 잡는지 본다.
 5. 새 지적이 예전 수용과 충돌하면 최신 지적을 우선하고, 예전 피드백 파일에 뒤집혔다고 적는다.
+6. 이 저장소에 푸시 권한이 있는 관리자가 요청했다면, 테스트 통과 뒤 `CLAUDE.md`의 '릴리스 규칙'(버전 올리기 → 패키징 → 푸시 → 릴리스)까지 이어서 진행한다. 푸시 권한이 없으면 릴리스하지 않고, 바뀐 규칙을 이슈나 PR로 보내도록 안내한다.
 
 같은 단어인데 어떤 문장은 고치고 어떤 문장은 둔 경우, 바로 정규식을 만들지 말고 사용자에게 기준을 묻는다. 사용자는 대개 "어색한 문장만"이라고 답한다.
 

@@ -22,21 +22,7 @@ The skill only works on Korean text. Rule names, examples and most comments are 
 
 ## Installation
 
-### Claude Code: install as a plugin (recommended)
-
-Run these two commands in Claude Code.
-
-```
-/plugin marketplace add wuugi/kr-unslop
-/plugin install kr-unslop@kr-unslop
-```
-
-- Call it with `/kr-unslop:kr-unslop`. Claude also uses it on requests such as "이 보고서 AI 말투 고쳐줘" ("fix the AI tone in this report").
-- The scripts need Python 3.9 or later and PyYAML. The plugin install does not install PyYAML, so run `pip install pyyaml` yourself.
-- **Auto-update** is off by default for third-party marketplaces. Open `/plugin` → Marketplaces, select `kr-unslop`, and turn on auto-update. Claude Code then checks for new commits within 10 minutes after the first message of an interactive session. Updates take effect after `/reload-plugins` or on the next launch.
-- To update by hand, run `claude plugin marketplace update kr-unslop`, then `claude plugin update kr-unslop@kr-unslop`.
-
-### Claude Code: install with git clone (manual)
+### Claude Code (CLI, VS Code extension)
 
 Claude Code recognizes a skill by its folder name, so name the folder `kr-unslop`. The repository is public, so these commands work as they are. You need Python 3.9 or later and git.
 
@@ -54,11 +40,16 @@ pip install -r "$env:USERPROFILE\.claude\skills\kr-unslop\requirements.txt"
 
 Restart Claude Code, then call it with `/kr-unslop`. Claude also uses it on requests such as "이 보고서 AI 말투 고쳐줘" ("fix the AI tone in this report").
 
-To get the latest rules, pull in the skill folder:
+#### Updating
 
-```bash
-git -C ~/.claude/skills/kr-unslop pull
-```
+Run `/kr-unslop update` in Claude Code. It checks the latest release and, if there is a newer one, asks for your approval before updating. After each correction it also checks once a day and tells you about a new version, but it never updates on its own.
+
+- A `git clone` install updates with `git pull --ff-only`. It refuses to update while you have uncommitted changes.
+- An install unpacked from the `.skill` package is overwritten with the release's `kr-unslop.skill`.
+- You can also run it in a terminal: `python scripts/update.py check`, `python scripts/update.py apply`
+- New-version notices follow GitHub releases. A change pushed to `main` triggers no notice until it is published as a release.
+- An install of v0.1.0, which has no `update` command, must be reinstalled once by hand.
+- A skill uploaded to claude.ai is not updated by this command. Upload a new `kr-unslop.skill`.
 
 To keep editing rules in a working folder, link that folder instead of cloning:
 
