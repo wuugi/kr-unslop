@@ -1,0 +1,10 @@
+# round5 — 2026-12-16 운영 결정 (스킬 기능)
+- id: r5-01
+  decision: "발송용 메시지는 교정 전 그림 이모지를 먼저 제거·통보하고 의도 확인 후 이모지만 복구. ✓ ★ ☎ 같은 일반 기호는 남긴다."
+  status: applied
+- id: r5-02
+  decision: "스킬 이름 k-unslop -> kr-unslop. 호출 '/kr-unslop <mode> --- 본문' (mode 5종 모두). mode 생략 시 단서로 판단, 어려우면 되묻는다."
+  status: applied
+- id: r5-03
+  decision: "점수: 밀도 방식, 가중치 high 3/mid 2/low 1, MUST-* 5, 등급 A90 B75 C60. 작업 전후를 표로 보고."
+  status: applied

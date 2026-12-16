@@ -1,0 +1,249 @@
+# general 모드 규칙 (업무용 일반 문서: 사내 위키, 안내문)
+# 근거: samples/round1/general_feedback.yaml (round1 사용자 지적)
+# 판단 기준(사용자 확정): 업무 문서라는 가정 하에 의도 전달·맥락상 어색한 것만 고친다.
+#   - 어미 일괄 변환 안 함 (예: '-세요'는 그대로 둔다)
+#   - 일상 동사보다 업무 표준 동사를 쓴다 (국립국어원 '쉬운 말' 권고와 다름, 사용자 기준 우선)
+# 스키마: rules/common.yaml 상단 참고
+
+rules:
+  # ── VERB: 일상 동사 → 업무 표준 동사 ─────────────────────
+  - id: VERB-001
+    category: VERB
+    severity: mid
+    action: replace
+    pattern: "나눠 씁니다"
+    replace: "사용합니다"
+    suggest: "'씁니다' → '사용합니다'"
+    examples: [{bad: "일정은 구글 캘린더로 나눠 씁니다.", good: "일정은 구글 캘린더를 사용합니다."}]
+    source: [g02]
+  - id: VERB-002
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "(?<![가-힣])지(웠|운|워|우)"
+    exclude: "지우개"
+    suggest: "'지우다' → '삭제하다'"
+    examples: [{bad: "지운 메시지도 관리자가 복구할 수 있습니다.", good: "삭제한 메시지도 관리자가 복구할 수 있습니다."}]
+    source: [g11, g12]
+  - id: VERB-003
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "켜(면|고|세요|서|기|둡|두)|켭니다"
+    suggest: "'켜다' → '활성화하다'"
+    examples: [{bad: "짧은 회의를 켜면 자동으로 줄어듭니다.", good: "짧은 회의를 활성화하면 자동으로 설정됩니다."}]
+    source: [g28]
+  - id: VERB-004
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "고를 수|골라|고르(면|고|세요)"
+    suggest: "'고르다' → '선택하다'"
+    examples: [{bad: "화살표를 누르면 고를 수 있습니다.", good: "화살표를 눌러 선택할 수 있습니다."}]
+    source: [g18]
+  - id: VERB-005
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "옮겨 ?적"
+    suggest: "'옮겨 적다' → '기록하다'"
+    examples: [{bad: "노션에 옮겨 적어야 나중에 찾을 수 있습니다.", good: "노션에 기록해야 나중에 확인하기 용이합니다."}]
+    source: [g13]
+  - id: VERB-006
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "훑어보"
+    suggest: "'훑어보다' → '확인하다'"
+    examples: [{bad: "한 번 훑어보길 권합니다.", good: "한번 확인하시는 걸 권장합니다."}]
+    source: [g14]
+  - id: VERB-007
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "막아 ?두"
+    suggest: "'막아 두다' → '설정하다'"
+    examples: [{bad: "집중 시간으로 막아 두면", good: "집중 시간으로 설정하면"}]
+    source: [g26]
+  - id: VERB-008
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "붙(입니다|이세요|여 주세요|여 넣)"
+    suggest: "'붙이다' → '입력하다' ('붙이세요'도 '입력하세요'. '-세요' 어미는 두고 동사만 바꾼다)"
+    examples:
+      - {bad: "그 링크를 설명란에 붙입니다.", good: "해당 툴의 미팅 링크를 설명란에 입력합니다."}
+      - {bad: "링크를 노트 맨 위에 붙이세요.", good: "링크를 노트 맨 위에 입력하세요."}
+    source: [g29, r3-16]
+  - id: VERB-009
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "(찾다가|찾아도) 안 나오"
+    suggest: "'찾다가 안 나오면' → '검색했는데도 확인되지 않으면'"
+    examples: [{bad: "찾다가 안 나오면", good: "검색했는데도 확인되지 않으면"}]
+    source: [g22]
+  - id: VERB-010
+    category: VERB
+    severity: low
+    action: suggest
+    pattern: "채널에 [^.\\n]{0,10}들어갑니다"
+    suggest: "채널 가입은 '들어갑니다' → '초대됩니다'"
+    examples: [{bad: "소속 팀 채널에 자동으로 들어갑니다.", good: "소속 팀 채널에 자동으로 초대됩니다."}]
+    source: [g06]
+  - id: VERB-011
+    category: VERB
+    severity: low
+    action: replace
+    pattern: "권합니다"
+    replace: "권장합니다"
+    suggest: "'권합니다' → '권장합니다'"
+    examples: [{bad: "훑어보길 권합니다.", good: "확인하시는 걸 권장합니다."}]
+    source: [g14]
+  - id: VERB-012
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "읽(으세요|어 보세요|어 주세요)"
+    suggest: "'읽으세요' → '확인해 주세요' (어미가 아니라 동사 문제)"
+    examples: [{bad: "온보딩 페이지부터 읽으세요.", good: "온보딩 페이지부터 확인해 주세요."}]
+    source: [g15]
+  - id: VERB-013
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "보여 ?줘야"
+    suggest: "'보여줘야' → '전달해야'"
+    examples: [{bad: "고객에게 문서를 보여줘야 하면", good: "고객사에 문서를 전달해야 하면"}]
+    source: [g21]
+  - id: VERB-014
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "쓰는 곳"
+    exclude: "^\\s*\\|"   # 표 머리말 '| 상황 | 쓰는 곳 |'은 지적 안 됨
+    suggest: "'~을 쓰는 곳입니다' → '~하는 데 활용합니다'"
+    examples: [{bad: "노션은 오래 남겨야 하는 내용을 쓰는 곳입니다.", good: "노션은 내용을 문서화하는 데 활용합니다."}]
+    source: [g13]
+  - id: VERB-015
+    category: VERB
+    severity: low
+    action: replace
+    pattern: "DM으로 보냅니다"
+    replace: "DM을 이용합니다"
+    suggest: "'DM으로 보냅니다' → 'DM을 이용합니다'"
+    examples: [{bad: "개인적인 내용만 DM으로 보냅니다.", good: "개인적인 내용만 DM을 이용합니다."}]
+    source: [g08]
+  - id: VERB-016
+    category: VERB
+    severity: low
+    action: suggest
+    pattern: "순으로 됩니다"
+    suggest: "'정렬이 ~순으로 됩니다' → '기본 정렬은 ~순입니다'"
+    examples: [{bad: "정렬이 날짜순으로 됩니다.", good: "기본 정렬은 날짜순입니다."}]
+    source: [g16]
+  - id: VERB-017
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "것으로 보고"
+    suggest: "'~것으로 보고' → '~것으로 판단,'"
+    examples: [{bad: "이미 노출된 것으로 보고 교체해야 합니다.", good: "노출된 것으로 판단, 교체가 필요합니다."}]
+    source: [g11]
+
+  # ── PASSIVE: 어색한 피동 ─────────────────────────────────
+  - id: PASSIVE-001
+    category: PASSIVE
+    severity: high
+    action: suggest
+    pattern: "열람(됩니다|된다|되며|되고|돼)"
+    suggest: "'열람됩니다' → '열람할 수 있습니다' 또는 '확인할 수 있습니다'"
+    examples: [{bad: "해당 팀 스페이스에서만 열람됩니다.", good: "해당 팀 스페이스에서만 확인할 수 있습니다."}]
+    source: [g20]
+
+  # ── DEIX: 지시어 '그/이' → '해당'/명시 명사 ──────────────
+  - id: DEIX-001
+    category: DEIX
+    severity: high
+    action: suggest
+    pattern: "(?<![가-힣])그 (채널|사람|시간|기간|링크|도구|툴|페이지|메시지|고객|팀)"
+    suggest: "'그 ~' → '해당 ~' 또는 가리키는 명사를 직접 쓴다"
+    examples:
+      - {bad: "그 채널 사람 전원에게", good: "채널에 속한 전원에게"}
+      - {bad: "그 링크를 설명란에 붙입니다.", good: "해당 툴의 미팅 링크를 설명란에 입력합니다."}
+    source: [g09, g26, g29]
+  # (DEIX-002 '이 기간/시간'은 presentation에서도 확인되어 rules/common.yaml로 이동)
+
+  # ── COUNT: 수사+명사 지칭 ────────────────────────────────
+  - id: COUNT-001
+    category: COUNT
+    severity: mid
+    action: suggest
+    pattern: "(?<![가-힣])(두|세|네|다섯) (도구|툴|서비스|솔루션)"
+    suggest: "'세 도구' → '모든 솔루션' (지칭은 유지)"
+    examples: [{bad: "세 도구 모두 회사 구글 계정으로 로그인합니다.", good: "모든 솔루션은 회사 구글 계정으로 로그인합니다."}]
+    source: [g01]
+
+  # (ABST 계열은 모든 모드 필수 규칙이라 rules/common.yaml MUST-ABST 로 이동)
+
+  # ── QUOTE: 구어 인용 → 명사절 ────────────────────────────
+  - id: QUOTE-001
+    category: QUOTE
+    severity: mid
+    action: suggest
+    pattern: "\"[가-힣]{1,5}다\"(고|라고)"
+    suggest: "'\"봤다\"고 표시' → '확인했음을 알려'"
+    examples: [{bad: "이모지를 달아 \"봤다\"고 표시해 두세요.", good: "이모지를 달아 확인했음을 알려 주세요."}]
+    source: [g10]
+
+  # ── FILL: 근거로 쓴 가정 수치 ────────────────────────────
+  - id: FILL-001
+    category: FILL
+    severity: low
+    action: suggest
+    pattern: "\\d+명쯤"
+    suggest: "근거가 없는 가정 수치는 빼고 목적만 쓴다"
+    examples: [{bad: "직원이 150명쯤 되면 동명이인이 생기고", good: "동명이인 확인과 우리 직원을 구분하기 위해서입니다."}]
+    source: [g04]
+
+# 패턴으로 못 잡는 판단 항목. 재작성 단계에서 모델이 점검한다.
+  # round6 r6-03: 영업 연락 맥락에서 '접점'은 적절하지 않은 단어. 연락/컨택 쪽으로 쓴다.
+  # (고객 접점 채널 같은 정식 용어는 동사와 붙지 않으므로 걸리지 않는다.)
+  - id: TERM-CONTACT-001
+    category: TERM
+    severity: mid
+    action: suggest
+    pattern: "접점(을|이|으로|과의|은|는|도)? ?(만들|생기|생겨|이어|닿)|접점으로 이어"
+    suggest: "연락·미팅을 가리키는 '접점'은 적절하지 않다. '연락', '컨택', '기회' 등 실제 일을 가리키는 말로 쓴다 (사용자 확정 r6-03: '이전 정보 기반의 연락이 새로운 기회를 만들 수 있습니다')."
+    examples:
+      - {bad: "우연찮게 인사팀 접점을 만들었습니다.", good: "우연찮게 인사팀과 연락이 닿았습니다."}
+    source: [r6-03]
+
+checks:
+  - id: ORDER-001
+    rule: "규칙 문장 뒤에 이유를 붙이지 않는다. 이유·목적을 먼저 쓰고 규칙을 쓴다 ('~하기 때문에 ~합니다', '~을 위해 ~해 주세요')."
+    source: [g07, g17, g19]
+  - id: SUBJ-001
+    rule: "무엇을 하는지 주어(대상)가 빠진 문장은 주어를 쓴다 ('템플릿은 ~')."
+    source: [g18]
+  - id: VAGUE-001
+    rule: "그럴듯하지만 뜻이 잡히지 않는 맺음 문장은 삭제한다 (예: '그 질문이 다음 문서 주제가 됩니다')."
+    source: [g23]
+  - id: VIEW-001
+    rule: "독자 관점으로 쓴다 ('가장 많이 받는 질문' → '가장 많이 하는 질문')."
+    source: [g03]
+  - id: COMP-001
+    rule: "'~가 오면', '~이 없는 ~은' 같은 긴 조건절은 '~ 시', '~이 없다면'으로 압축한다."
+    source: [g24, g27]
+  - id: TERM-001
+    rule: "받는 쪽·대상으로서의 '고객'은 정확한 업무 용어로 쓴다 (고객에게 → 고객사에, 운영진→관리자, 도구→회의툴). 예외 두 가지는 바꾸지 않는다. ① 목록·뷰·페이지·채널·필드처럼 시스템에 있는 이름은 고유명사다. ② '고객이 말한·요청한·문의한'처럼 사람이 말하고 행동하는 주어 자리의 '고객'은 '고객사가 말한'이 되면 회사가 말하는 문장이라 어색하므로 그대로 둔다 (g29에서 사용자는 이런 주어를 '고객사'로 바꾸지 않고 아예 뺐다)."
+    source: [g05, g21, g29, r3-02, r3-09]
+
+# 지적되지 않은 요소 (오탐 금지)
+accepted:
+  - "'-세요' 안내형 어미 (설치하세요, 물어보세요, 확인하세요)"
+  - "'~ 형식으로 씁니다' (표기 형식 설명)"
+  - "'글을 쓰고' (글쓰기 동작)"
+  - "'이 문서에 없는' (문서 자기 지칭)"
+  - "표, 볼드 정의 리스트, 번호 목록 절차"
+  - "기능 설명 맥락의 이모지 (👀, ✅)"

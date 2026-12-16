@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: presentation-onboarding-revamp
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  fixed.md는 draft.md의 사실과 숫자를 그대로 유지하면서, k-unslop presentation 모드 규칙
+  (rules/common.yaml + rules/modes/presentation.yaml)에 걸리는 표현이 없도록 고쳐져 있다.

@@ -1,0 +1,86 @@
+# presentation 모드 규칙 (발표 장표 텍스트)
+# 근거: samples/round1/presentation_feedback.yaml
+# 범위(사용자 확정): 슬라이드 텍스트만. 발표 대본은 기준을 만들지 않는다 (잘 안 보는 산출물).
+#   대본에 장표 규칙이 걸려도 무방. MUST 규칙은 대본에도 적용.
+# 스키마: rules/common.yaml 상단 참고
+
+rules:
+  # ── END: 개조식 종결 '~함/~됨' → common.yaml END-001 로 승격 (presentation + report) ──
+  - id: PRES-END-002
+    category: END
+    severity: mid
+    action: suggest
+    pattern: "(을|를) [가-힣]+지 않음"
+    suggest: "'~을 쓰지 않음' → '미사용'처럼 '미~' 명사형"
+    examples: [{bad: "- 해당 기간 동안 고객은 사용료를 내지만 제품을 쓰지 않음", good: "- 해당 기간 동안 고객은 사용료를 내지만 제품 미사용"}]
+    source: [p02]
+
+  # ── NOUN: 고유어 동사구 → 한자어 명사 ───────────────────
+  - id: PRES-NOUN-001
+    category: NOUN
+    severity: mid
+    action: replace
+    pattern: "기다리는 시간"
+    replace: "대기 시간"
+    suggest: "'기다리는 시간' → '대기 시간'"
+    examples: [{bad: "전체 6주 중 실제 작업은 [ ]주, 나머지는 기다리는 시간", good: "전체 6주 중 실제 작업은 [ ]주, 나머지는 대기 시간"}]
+    source: [p03]
+
+  # ── 강조 조사 '~에야' ────────────────────────────────────
+  - id: PRES-EYA-001
+    category: COMP
+    severity: mid
+    action: suggest
+    pattern: "(후|뒤|다음)에야|나서야"
+    suggest: "'계약 후에야' → '계약이 완료된 이후부터' (강조 없이 시점만)"
+    examples: [{bad: "계약 후에야 담당자를 찾기 시작", good: "계약이 완료된 이후부터 담당자를 찾기 시작"}]
+    source: [p04]
+
+  # ── TERM ────────────────────────────────────────────────
+  - id: PRES-TERM-001
+    category: TERM
+    severity: low
+    action: suggest
+    pattern: "한 날(?=\\s*$|[.,])"
+    suggest: "정의·기준을 말할 때 '~한 날' → '~한 시점'"
+    examples: [{bad: "실제 업무를 1건 이상 처리한 날", good: "실제 업무를 1건 이상 처리한 시점"}]
+    source: [p07]
+
+  - id: PRES-TERM-002
+    category: TERM
+    severity: mid
+    action: suggest
+    pattern: "첫 (실)?사용"
+    suggest: "'첫 (실)사용' → '첫 라이브'. 한 문서 안에서 같은 개념은 한 용어로 통일 (사용자 확정)"
+    examples:
+      - {bad: "계약 후 첫 실사용까지 평균 6주 → 3주", good: "계약 후 첫 라이브까지 평균 6주 → 3주"}
+      - {bad: "\"첫 실사용까지 소요일\"을 본부 공통 KPI로 채택", good: "\"첫 라이브까지 소요일\"을 본부 공통 KPI로 채택"}
+    source: [p01, p09]
+
+  # ── SLOGAN: 동사 없이 조사로 끝나는 대구 표어 ────────────
+  - id: PRES-SLOGAN-001
+    category: STRUCT
+    severity: high
+    action: rewrite
+    pattern: "(은|는) [^,\\n]{1,20}(에|에서|으로|로|부터|까지), ?[^,\\n]{1,20}(은|는) [^,\\n]{1,20}(에|에서|으로|로|부터|까지)\\s*$"
+    suggest: "'A는 ~에, B는 ~부터' 대구 표어는 가장 대표적인 slop. 불릿 두 개로 나누고 동작 명사로 끝낸다 ('필요한 시점에 교육 진행' / '실무는 첫 주부터 시작')"
+    examples:
+      - {bad: "교육은 필요한 시점에, 실무는 첫 주부터", good: "- 필요한 시점에 교육 진행"}
+    source: [e1-02]
+
+checks:
+  - id: TERM-CONSIST
+    rule: "한 문서 안에서 같은 개념은 한 용어로 통일한다. 일부만 자연스러워 보여도 문서 전체를 맞춘다 (사용자 확정)."
+    source: [p01, p09]
+  - id: PRES-HEAD-001
+    rule: "표지 부제·핵심 메시지는 조사 섞인 문장 대신 키워드+화살표로 압축한다 ('계약 후 첫 사용까지 6주를 3주로' → '계약 후 라이브 6주 → 3주')."
+    source: [p01]
+  - id: PRES-TOPIC-001
+    rule: "서로 다른 주제(대상)로 나뉘는 내용은 문장이 아니라 'X - 내용' 불릿 단위로 관리한다 ('파일럿 팀은 ~ / 나머지 팀은 ~' → '파일럿 팀 - ~ / 그 외 팀 - ~'). 주제가 하나뿐인 불릿('SSO 연동은 ~')은 그대로 둔다 (사용자 확정)."
+    source: [p08]
+
+accepted:
+  - "겹받침이 아닌 고유어 '-ㅁ' 종결 (지나감, 낮음). '만듦'은 END-003으로 '제작'으로 바꾼다 (r3-18)"
+  - "'~에 포함' (명사 '포함')"
+  - "'기대 효과: …' 라벨"
+  - "슬라이드 제목, 표"

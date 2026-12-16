@@ -1,0 +1,80 @@
+# round1 / presentation.md 사용자 지적 구조화
+# 범위(사용자 확정): 슬라이드 텍스트만 검토. 발표 대본은 검토하지 않음
+#   → 대본 문장은 positive(지적)도 negative(정상)도 아님. 테스트 자료로 쓰지 않는다.
+# category 코드는 general_feedback.yaml과 같음. 추가:
+#   END    개조식 종결 (~함/~됨 → 명사형)
+#   NOUN   고유어 동사구 → 한자어 명사
+#   HEAD   표지·제목 문장 → 키워드 압축
+#   TOPIC  불릿 주제 조사(은/는) → 'X - Y' 라벨형
+
+items:
+  - id: p01
+    line: 12
+    original: "계약 후 첫 사용까지 6주를 3주로"
+    revised: "계약 후 라이브 6주 -> 3주"
+    category: [HEAD, TERM]
+    note: "표지 부제는 조사 섞인 문장 대신 키워드+화살표. '첫 사용' → '라이브'"
+    confidence: mid
+  - id: p02
+    line: 28
+    original: "이 기간에 고객은 사용료를 내지만 제품을 쓰지 않음"
+    revised: "해당 기간 동안 … 제품 미사용"
+    category: [DEIX, END, NOUN]
+    note: "DEIX-002가 general에 이어 두 번째 모드에서 확인 → common 승격. '쓰지 않음' → '미사용'"
+    confidence: high
+  - id: p03
+    line: 54
+    original: "나머지는 기다리는 시간"
+    revised: "나머지는 대기 시간"
+    category: NOUN
+    confidence: high
+  - id: p04
+    line: 69
+    original: "계약 후에야 고객사 담당자를 찾기 시작함"
+    revised: "계약이 완료된 이후부터 고객사 담당자를 찾기 시작"
+    category: [END, COMP]
+    note: "'~에야' 강조 → 중립 서술, '시작함' → '시작'"
+    confidence: high
+  - id: p05
+    line: 72
+    original: "데이터 이관이 고객사마다 다른 방식으로 진행됨"
+    revised: "… 진행"
+    category: END
+    confidence: high
+  - id: p06
+    line: 74
+    original: "전 직원 교육이 끝나야 사용을 시작함"
+    revised: "… 시작"
+    category: END
+    confidence: high
+  - id: p07
+    line: 99
+    original: "핵심 기능으로 실제 업무를 1건 이상 처리한 날"
+    revised: "… 처리한 시점"
+    category: TERM
+    confidence: mid
+  - id: p08
+    line: [160, 162]
+    original: ["파일럿 팀은 교육 1회(60분) 후 바로 사용", "나머지 팀은 파일럿 팀 사용 사례를 보고 순차 확대"]
+    revised: ["파일럿 팀 - 교육 1회(60분) 후 바로 사용", "그 외 팀 - 파일럿 팀 사용 사례를 보고 순차 확대"]
+    category: [TOPIC, TERM]
+    note: "특정 주제가 분리될 때는 문장이 아닌 불릿 단위로 관리 (사용자 확정). '나머지' → '그 외'. 주제 하나인 'SSO 연동은 …'(141행)은 대상 아님"
+    confidence: mid
+  - id: p09
+    line: 207
+    original: "\"첫 실사용까지 소요일\"을 본부 공통 KPI로 채택"
+    revised: "\"첫 라이브까지 소요일\" …"
+    category: TERM
+    note: "p01과 같은 용어 교체. 96·98·99행은 자연스러워 뒀을 뿐, 문서 전체 통일해도 됨 (사용자 확정)"
+    confidence: high
+
+# 지적하지 않은 슬라이드 텍스트 (오탐 금지)
+accepted:
+  # 뒤집힘(round3 r3-18): '만듦'은 '제작'으로 바꾸는 것이 맞다고 운영자가 확정. 이 항목은 더 이상 accepted 아님
+  # - "- 보안 검토 자료를 요청받을 때마다 새로 만듦"
+  - "- 연간 계약 기준, 첫해의 약 12%가 사용 없이 지나감"
+  - "- SSO 연동은 주요 IdP별 설정 가이드로 고객사 IT팀이 직접 진행"
+  - "이관 검증 기능 [ ]주, 1분기 일정에 포함"
+  - "기대 효과: 킥오프 대기 [ ]일, 보안 검토 [ ]일 단축"
+  - "슬라이드 제목 (지금 상황, 6주는 어디에 쓰이나, 지연이 생기는 네 가지 이유)"
+  - "표 (단계/평균 소요/대기 시간, 시기/할 일/담당)"

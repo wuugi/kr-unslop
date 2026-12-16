@@ -1,0 +1,14 @@
+# 점수 설정 (사용자 확정 2026-12-16)
+# 점수 = 100 - 100 * min(1, 가중 위반합 / (문장 수 * full_penalty_per_sentence))
+# 밀도 방식: 문장이 짧을수록 slop 한 건의 영향이 크다 (사용자 확정).
+weights:
+  high: 3
+  mid: 2
+  low: 1
+must_weight: 5            # rule id가 MUST- 로 시작하는 필수 규칙은 severity와 무관하게 이 값
+full_penalty_per_sentence: 3
+grades:                   # 점수 이상이면 해당 등급, 위는 위에서부터 검사
+  A: 90
+  B: 75
+  C: 60
+  D: 0

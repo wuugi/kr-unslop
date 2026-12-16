@@ -1,0 +1,124 @@
+# round3: 외부 드라이런(2026-12-15) 결과를 운영자가 확정한 지적.
+# 방식: 규칙을 요약한 지침만 읽은 모델이 같은 초안 4건(메일 2, 보고 자료 1, 사내 문서 1)을 2회 독립으로 교정 → 스캐너 재검사 + 직접 읽기.
+# 패턴형 규칙은 두 회차 결과가 같았고, 판단형 규칙과 고칠 사실이 없는 자리에서 문제가 나왔다.
+# 아래는 운영자가 규칙으로 올리기로 확정한 항목이다.
+# 건드리지 않음: MAIL-INTENT-001(m2-02 확정, 결함 아님), END-001(운영자 결정 대기).
+
+items:
+  - id: r3-01
+    mode: all
+    original: "엑셀로 관리하던 맥락이 사라지지 않게 됩니다."
+    revised_bad: "엑셀로 관리하던 기록도 그대로 남습니다."
+    note: "추상어·MUST 문장을 고칠 때 바꿔 쓸 사실이 원문에 없자 기능·범위 주장을 새로 씀. 원문에 없으면 지우거나 [ ]로 둔다"
+    category: FACT
+    confidence: high
+  - id: r3-02
+    mode: general
+    original: "체험 종료 임박 고객 목록"
+    revised_bad: "체험 종료가 임박한 고객사 목록"
+    note: "TERM-001(고객→고객사)이 시스템에 있는 목록 이름까지 바꿈. 목록·뷰·페이지·채널·필드 이름은 고유명사"
+    category: TERM
+    confidence: high
+  - id: r3-03
+    mode: all
+    original: "담당자분도 결재 현황을 확인할 수 있습니다."
+    revised_bad: "담당자분께서는 결재 현황을 확인하십니다."
+    note: "'할 수 있다'를 '한다'로 바꾸면 가능성이 단정으로 바뀌어 뜻이 달라진다. '-할 수 있게 됩니다'는 '-할 수 있습니다'/'확인 가능'으로 고친다"
+    category: MEANING
+    confidence: high
+  - id: r3-04
+    mode: all
+    original: ["구성원이 휴가를 신청하는 순간 잔여 연차가 자동으로 계산되고", "짧은 회의를 켜면 자동으로 줄어듭니다."]
+    note: "'자동으로 계산됩니다'는 무슨 처리인지 분명하므로 둔다. '자동으로 줄어듭니다/바뀝니다/~가 됩니다'는 무엇이 어떻게 되는지 불분명하므로 고친다. 좋은 예에도 무엇이 설정되는지가 있어야 한다"
+    category: AUTO
+    confidence: high
+  - id: r3-05
+    mode: mail
+    original: "참석을 원하시면 이 메일에 회신으로 희망하시는 일자를 알려 주십시오."
+    note: "'이 메일'은 글이 자기 자신을 가리키는 말이라 지시어 규칙 대상이 아니다 (general의 '이 문서에 없는'과 같다)"
+    category: DEIX
+    confidence: high
+  - id: r3-06
+    mode: all
+    note: "판단형 규칙(BIZ-VERB, 라벨 글머리, 추상어 대체 문장)은 회차마다 결과가 갈린다. 규칙 문구로 줄일 수 있는 건 줄이고, 남는 건 변경 표에 근거를 적어 사용자가 확인하게 한다"
+    category: PROCESS
+    confidence: mid
+  - id: r3-07
+    mode: all
+    original: "- 지연이 주로 어느 단계에서 생기는지 확인할 수 있게 됨"
+    note: "MUST-BECOME 예시 good '단계별 체류 기간 기록으로 지연 단계 확인'은 원문에 없는 '체류 기간 기록'을 더하고 가능성도 지웠다. 예시를 '지연이 주로 생기는 단계 확인 가능'으로 교체"
+    category: FACT
+    confidence: high
+  - id: r3-08
+    mode: all
+    note: "지울지 [ ]로 둘지 기준, 문장 합칠 때 대상 혼동, 정상 문구가 섞인 문장 삭제, 행위 변경(초대→일정 공유)을 뜻 변경으로 본다 (out3/out4 NOTES)"
+    category: FACT
+    confidence: mid
+  - id: r3-09
+    mode: general
+    original: "고객이 말한 숫자(인원, 계약 시작 시점)는 원문 그대로 붙입니다."
+    revised_bad: "고객사가 말한 숫자"
+    note: "TERM-001이 말하는 주체까지 바꿔 회사가 말하는 문장이 됨. 사람이 주체면 '고객'으로 둔다. g05 확정 규칙의 범위 좁힘이라 운영자 확인 요청"
+    category: TERM
+    confidence: mid
+  - id: r3-10
+    mode: mail
+    original: "저희가 준비한 소개서를 첨부해 드립니다."
+    note: "이미 끝난 행동 통보는 MAIL-INTENT-001 대상이 아니다 (패턴에도 첨부는 없음). accepted에 명시"
+    category: INTENT
+    confidence: mid
+  - id: r3-11
+    mode: all
+    note: "운영자 확정(2026-12-15): 원문에 없는 사실이 필요하다고 판단되면 바로 고치지(삭제·[ ] 포함) 않는다. 스킬이 내용을 전달하고 사용자 승인 여부를 먼저 판단한다 (r3-01 수정)"
+    category: FACT
+    confidence: high
+  - id: r3-12
+    mode: all
+    note: "운영자 확정: 가능성 표현이 겹칠 때 맥락에 따라 기능 명시('조회됩니다') 또는 '~가 가능합니다'로 바꿔도 된다. 단 바꾼 표현도 이 스킬 기준에 맞아야 한다 (r3-03 보완)"
+    category: MEANING
+    confidence: high
+  - id: r3-13
+    mode: all
+    note: "운영자 확정: 단락·줄바꿈 규칙은 모드별 기준을 먼저 제안한 뒤 확정한다. 단락 검사는 공통(common)에 둔다"
+    category: PROCESS
+    confidence: high
+  - id: r3-14
+    mode: mail
+    original: "필요하면 실무 담당자분들도 함께 초대드리겠습니다."
+    note: "운영자 확정: '함께 초대드리겠습니다'는 메일에서 잘 쓰지 않는다. 일정 공유드리니 원하시면 참여해 달라는 형식이 맞다. 공지형(e1-01)과 별도 규칙으로 분리"
+    revised: "필요하시다면 실무 담당자분들께 일정을 공유드리니, 원하시면 참여해 주시면 감사하겠습니다."
+    category: TERM
+    confidence: high
+  - id: r3-15
+    mode: mail
+    original: "담당자분도 결재 현황을 확인할 수 있습니다."
+    revised: "담당자분께서도 결재 현황을 확인하실 수 있습니다."
+    note: "운영자 확정: 제3자(담당자분)가 주체여도 '-시-'를 넣는다. '담당자분께서 확인하도록'은 X, '확인하실 수 있도록'이 맞다"
+    category: HON
+    confidence: high
+  - id: r3-16
+    mode: general
+    original: "그 링크를 노트 맨 위에 붙이세요."
+    revised: "해당 링크를 노트 맨 위에 입력하세요."
+    note: "운영자 확정: '붙이세요'보다 '입력'이 맞다. '붙입니다'와 같은 기준으로 통일 (VERB-008)"
+    category: VERB
+    confidence: high
+  - id: r3-17
+    mode: all
+    note: "운영자 확정: 단락·줄바꿈 모드별 제안 동의, 단락 검사는 공통. 글자수 제한 칸 줄바뀜(하드랩)은 텍스트에서 확인되므로 스킬에 넣는다. 수치는 초안값이라 샘플 지적으로 조정"
+    category: LAYOUT
+    confidence: high
+  - id: r3-18
+    mode: all
+    original: "보안 검토 자료를 요청받을 때마다 새로 만듦"
+    revised: "보안 검토 자료를 요청받을 때마다 새로 제작"
+    note: "운영자 확정: 겹받침 'ㄻ'으로 끝나는 종결('만듦')은 대체 단어('제작')로 바꾼다. '지나감', '낮음'은 수용 유지. round1 수용(고유어 -ㅁ 유지)을 부분 번복"
+    category: END
+    confidence: high
+  - id: r3-19
+    mode: report
+    original: ["연장근로 기록이 없으면 체불 판정 시 소명이 어려워짐", "계약 후에야 담당자를 지정하는 구조라 대응이 늦어짐"]
+    revised: ["… 소명이 어려움", "… 대응 지연"]
+    note: "운영자 확정: 불릿 끝 '-지다' 상태 변화 종결은 대체 명사로 바꾼다 (어려워짐→어려움, 늦어짐→지연). END-001(함/됨)과 같은 계열"
+    category: END
+    confidence: high

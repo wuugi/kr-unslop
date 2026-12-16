@@ -1,0 +1,232 @@
+# round1 / general.md 사용자 지적 구조화
+# source: samples/round1/general.md 안의 사용자 주석 (- (수정) ...)
+# category 코드:
+#   VERB   구어 동사 → 업무 표준 동사
+#   DEIX   지시어(그/이) → 해당/명시 명사
+#   ABST   추상·비유 표현 → 구체 사실
+#   ORDER  규칙→이유 순서 → 이유/목적 먼저
+#   QUOTE  구어 인용 → 명사절
+#   SUBJ   주어 누락 → 명시
+#   VAGUE  의미 불명 문장 → 삭제
+#   VIEW   관점 오류
+#   TERM   용어 정확성
+#   FILL   불필요한 가정·수치
+#   COMP   조건절 명사형 압축
+#   PASSIVE 어색한 피동형
+# 판단 기준(사용자 확정): 업무 문서라는 가정 하에 의도 전달·맥락상 어색한 것만 고친다.
+#   어미 일괄 변환(예: 모든 '-세요' → '-해 주세요')은 하지 않는다.
+# confidence: high = 패턴화 가능 / mid = 문맥 필요 / low = 1회 관찰
+
+items:
+  - id: g01
+    line: 3
+    original: "세 도구 모두 회사 구글 계정으로 로그인합니다."
+    revised: "모든 솔루션은 …"
+    category: TERM
+    note: "수사+명사 지칭('세 도구')이 어색. 지칭은 필요하므로 삭제가 아니라 '모든 솔루션'으로 (사용자 확정)"
+    confidence: high
+  - id: g02
+    line: 3
+    original: "일정은 구글 캘린더로 나눠 씁니다."
+    revised: "일정은 구글 캘린더를 사용합니다."
+    category: VERB
+    pattern_candidate: "나눠 씁니다|씁니다 → 사용합니다"
+    confidence: high
+  - id: g03
+    line: 3
+    original: "가장 많이 받는 질문"
+    revised: "가장 많이 하는 질문"
+    category: VIEW
+    note: "작성자 관점이 아니라 독자(신규 입사자) 관점으로"
+    confidence: low
+  - id: g04
+    line: 30
+    original: "직원이 150명쯤 되면 동명이인이 생기고, … 누가 우리 직원인지 구분해야 하기 때문입니다."
+    revised: "동명이인 확인과 우리 직원을 구분하기 위해서입니다."
+    category: [FILL, COMP]
+    note: "근거로 쓴 가정 수치(150명쯤) 제거, 간접의문절('누가 ~인지') → 명사구"
+    confidence: mid
+  - id: g05
+    line: 38
+    original: "운영진만 글을 쓰고"
+    revised: "관리자만 글을 쓰고"
+    category: TERM
+    confidence: low
+  - id: g06
+    line: 46
+    original: "소속 팀 채널에 자동으로 들어갑니다."
+    revised: "소속 팀 채널에 자동으로 초대됩니다."
+    category: VERB
+    confidence: mid
+  - id: g07
+    line: 51
+    original: "답장은 스레드로 답니다. 채널 본문에 답을 이어 쓰면 다른 대화가 묻힙니다."
+    revised: "채널 본문에 답을 이어 쓰면 다른 대화에 전달이 되지 않습니다. 따라서 답장은 스레드에 합니다."
+    category: [ABST, ORDER]
+    note: "비유('묻힙니다') 금지, 이유 → 규칙 순서"
+    confidence: high
+  - id: g08
+    line: 53
+    original: "개인적인 내용만 DM으로 보냅니다."
+    revised: "개인적인 내용만 DM을 이용합니다."
+    category: VERB
+    confidence: mid
+  - id: g09
+    line: 55
+    original: "그 채널 사람 전원에게"
+    revised: "채널에 속한 전원에게"
+    category: DEIX
+    pattern_candidate: "그 (채널|사람|시간|링크) → 해당 …/명시"
+    confidence: high
+  - id: g10
+    line: 57
+    original: "👀 이모지를 달아 \"봤다\"고 표시해 두세요."
+    revised: "👀 이모지를 달아 확인했음을 알려 주세요."
+    category: QUOTE
+    pattern_candidate: "\"[^\"]{1,6}다\"고 → ~했음을"
+    confidence: mid
+  - id: g11
+    line: 69
+    original: "키는 지워도 이미 노출된 것으로 보고 교체해야 합니다."
+    revised: "메시지는 삭제했더라도 노출된 것으로 판단, 교체가 필요합니다."
+    category: VERB
+    pattern_candidate: "지우다→삭제하다, 보고→판단"
+    confidence: high
+  - id: g12
+    line: 71
+    original: "지운 메시지도 관리자가 복구할 수 있습니다."
+    revised: "이에 따라 삭제한 메시지도 관리자가 복구할 수 있습니다."
+    category: VERB
+    note: "앞 문장과 연결어('이에 따라') 추가"
+    confidence: high
+  - id: g13
+    line: 77
+    original: "노션은 오래 남겨야 하는 내용을 쓰는 곳입니다. 슬랙에서 결정된 일은 노션에 옮겨 적어야 나중에 찾을 수 있습니다."
+    revised: "노션은 내용을 문서화하는 데 활용합니다. 슬랙에서 결정된 일은 노션에 기록해야 나중에 확인하기 용이합니다."
+    category: VERB
+    pattern_candidate: "쓰는 곳→활용, 옮겨 적다→기록하다, 찾다→확인하다"
+    confidence: high
+  - id: g14
+    line: 82
+    original: "처음 일주일 동안 한 번 훑어보길 권합니다."
+    revised: "입사 후 일주일 내 한번 확인하시는 걸 권장합니다."
+    category: VERB
+    pattern_candidate: "훑어보다→확인하다, 권합니다→권장합니다"
+    confidence: high
+  - id: g15
+    line: 84
+    original: "온보딩 페이지부터 읽으세요."
+    revised: "온보딩 페이지부터 확인해 주세요."
+    category: VERB
+    note: "어미(-세요) 문제가 아니라 동사(읽다→확인하다) 문제. '-세요' 일괄 변환 규칙 없음 (사용자 확정)"
+    confidence: mid
+  - id: g16
+    line: 91
+    original: "정렬이 날짜순으로 됩니다."
+    revised: "기본 정렬은 날짜순입니다."
+    category: VERB
+    note: "'~로 됩니다' → '~입니다'"
+    confidence: mid
+  - id: g17
+    line: 93
+    original: "새 페이지는 아무 데나 만들지 말고 팀 스페이스 안에 만듭니다. 개인 페이지(Private)에 업무 문서를 두면 퇴사나 휴가 때 아무도 못 봅니다."
+    revised: "개인 페이지는 다른 사람이 확인할 수 없기 때문에 새 페이지는 기본적으로 팀 스페이스 내에 만듭니다."
+    category: [ORDER, ABST]
+    note: "구어 부정('아무 데나', '아무도 못 봅니다') 제거, 이유 → 규칙"
+    confidence: high
+  - id: g18
+    line: 95
+    original: "새 페이지 버튼 옆 화살표를 누르면 고를 수 있습니다."
+    revised: "템플릿은 새 페이지 버튼 옆 화살표를 눌러 선택할 수 있습니다."
+    category: [SUBJ, VERB]
+    pattern_candidate: "고르다→선택하다"
+    confidence: high
+  - id: g19
+    line: 97
+    original: "페이지 상단에 담당자와 마지막 확인 날짜를 적어 두세요. 오래된 문서인지 판단하는 기준이 됩니다."
+    revised: "문서 최신일자 판단을 위해 페이지 상단에 담당자와 마지막 확인 일자를 적어 주세요."
+    category: ORDER
+    note: "목적절('~을 위해') 앞으로, 두 문장 → 한 문장"
+    confidence: high
+  - id: g20
+    line: 102
+    original: "해당 팀 스페이스에서만 열람됩니다."
+    revised: "해당 팀 스페이스에서만 확인할 수 있습니다."
+    category: PASSIVE
+    note: "'열람되다' 피동형이 한국어에서 어색하게 쓰임 (사용자 확정). '열람할 수 있습니다/확인할 수 있습니다'로"
+    confidence: high
+  - id: g21
+    line: 104
+    original: "고객에게 문서를 보여줘야 하면"
+    revised: "고객사에 문서를 전달해야 하면"
+    category: [TERM, VERB]
+    confidence: mid
+  - id: g22
+    line: 110
+    original: "찾다가 안 나오면"
+    revised: "검색했는데도 확인되지 않으면"
+    category: VERB
+    confidence: high
+  - id: g23
+    line: 110
+    original: "문서가 없는 거라면 그 질문이 다음 문서 주제가 됩니다."
+    revised: "(삭제 — 의도 불명)"
+    category: VAGUE
+    note: "그럴듯하지만 뜻이 안 잡히는 맺음 문장"
+    confidence: mid
+  - id: g24
+    line: 119
+    original: "근무 시간 밖에 초대가 오면"
+    revised: "근무 시간 외 초대 시"
+    category: COMP
+    confidence: mid
+  - id: g25
+    line: 121
+    original: "이 기간에 오는 초대는"
+    revised: "부재중 기간 동안 일정 초대는"
+    category: DEIX
+    confidence: high
+  - id: g26
+    line: 123
+    original: "\"집중 시간\"으로 막아 두면 그 시간 슬랙 알림도 꺼집니다"
+    revised: "설정하면 해당 시간 동안 …"
+    category: [VERB, DEIX]
+    pattern_candidate: "막아 두다→설정하다, 그 시간→해당 시간 동안"
+    confidence: high
+  - id: g27
+    line: 130
+    original: "목적이 없는 초대는 거절해도 괜찮다는 게 회사 원칙입니다."
+    revised: "초대 간 회의 목적이 없다면 …"
+    category: COMP
+    confidence: low
+  - id: g28
+    line: 132
+    original: "짧은 회의(Speedy meetings)를 켜면 자동으로 줄어듭니다."
+    revised: "활성화하면 자동으로 설정됩니다."
+    category: VERB
+    pattern_candidate: "켜다→활성화하다"
+    confidence: high
+  - id: g29
+    line: 138
+    original: "고객이 다른 도구를 요청하면 그 링크를 설명란에 붙입니다."
+    revised: "다른 회의툴을 요청하면 해당 툴의 미팅 링크를 설명란에 입력합니다."
+    category: [DEIX, VERB, TERM]
+    pattern_candidate: "그 링크→해당 …, 붙이다→입력하다"
+    confidence: high
+  - id: g30
+    line: 160
+    original: "슬랙은 검색은 되지만 오래된 메시지는 맥락이 사라집니다. 3개월 뒤에도 누군가 찾아볼 내용이면 노션에 남겨 주세요."
+    revised: "슬랙은 오래된 메시지가 자동으로 삭제됩니다. 이후에도 확인해야 할 내용이라면 노션에 기록해 주세요."
+    category: [ABST, VERB]
+    note: "사용자 표시: 가장 중요하게 학습할 형태. '맥락이 사라집니다'처럼 추상명사+감성동사로 그럴듯하게 꾸민 문장 금지 → 사실 진술"
+    priority: top
+    confidence: high
+
+# 지적하지 않은 요소 (오탐 방지 기준)
+accepted:
+  - "표(접두어/용도/예시, 상황/쓰는 곳, 문의/채널)"
+  - "볼드 정의 리스트 (**회사 홈**: …)"
+  - "번호 목록 절차 (첫날 할 일, 회의 잡는 법)"
+  - "'-세요' 안내형 대부분 (설치하세요, 남겨 주세요, 확인하세요, 물어보세요)"
+  - "이모지 👀 ✅ (기능 설명 맥락)"
+  - "'~합니다' 합니다체 종결 전반"

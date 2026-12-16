@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 비교 평가 실행 결과 (스킬 폴더 밖에 생기지만 혹시 안에 생길 경우)
+*-workspace/
+evals/results/
+
+# 빌드 결과 (GitHub Release로 배포)
+dist/

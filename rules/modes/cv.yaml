@@ -1,0 +1,49 @@
+# cv 모드 규칙 (이력서·경력기술서·자기소개서)
+# 근거: samples/round1/cv_feedback.yaml
+# 관찰(round1): 이력서 bullet의 명사형 종결과 경력기술서 '~했습니다' 서술은 수용.
+#   지적은 자기소개서와 '배경' 서술의 구어·비유·모호 지칭에 몰림.
+# 스키마: rules/common.yaml 상단 참고
+
+rules:
+  - id: CV-VERB-001
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "(이야기|얘기)를 꺼내"
+    suggest: "'~ 이야기를 꺼내다' → '~ 논의를 진행하다'"
+    examples: [{bad: "만기일이 다가와서야 갱신 이야기를 꺼내는 경우가 많았습니다.", good: "만기일이 다가와서야 갱신 논의를 진행하는 경우가 많았습니다."}]
+    source: [c02]
+  - id: CV-TERM-001
+    category: TERM
+    severity: mid
+    action: replace
+    pattern: "쓰는 사람"
+    replace: "사용자"
+    suggest: "'쓰는 사람' → '사용자'"
+    examples: [{bad: "CRM을 쓰는 사람의 입장에서 설계합니다", good: "CRM 사용자의 입장에서 설계합니다"}]
+    source: [c08]
+  - id: CV-HEAD-001
+    category: VERB
+    severity: mid
+    action: suggest
+    pattern: "^\\s*\\*\\*.*압니다\\.?\\*\\*\\s*$"
+    suggest: "역량 소제목의 단정 '압니다' → '이해하고 있습니다' (본문은 대상 아님)"
+    examples: [{bad: "**3. 계약이 어떻게 갱신되고 이탈하는지 압니다**", good: "**3. 계약이 어떻게 갱신되고 이탈하는지 이해하고 있습니다**"}]
+    source: [c09]
+
+checks:
+  - id: CV-DEIX-001
+    rule: "자기소개서에서 '이 일', '같은 화면'처럼 무엇인지 흐린 지칭은 '해당 업무', '해당 대시보드'로 명시한다. 문맥상 분명하면 둔다."
+    source: [c06, c07]
+  - id: CV-ASPIRE-001
+    rule: "지원 동기의 '~를 본업으로 하고 싶어'처럼 구어 희망 표현은 '~에 집중하고자'로 쓴다. 단 요약의 '~를 맡고 싶습니다'처럼 자연스러운 문장은 둔다."
+    source: [c07]
+  - id: CV-CLEFT-001
+    rule: "'~하려고 시작한 정리였는데'처럼 명사로 끝맺는 서술은 '~를 위해 정리를 시작하였는데'처럼 동사 구조로 푼다."
+    source: [c05]
+
+accepted:
+  - "이력서 bullet 명사형 종결"
+  - "경력기술서 '~했습니다' 서술"
+  - "'맡고 싶습니다', '넘겼습니다'(업셀 기회 전달), '뽑으려고 하면'"
+  - "본문의 '~지도 압니다'"

@@ -1,0 +1,25 @@
+# 비교 검토 iteration-1 사용자 피드백 (2026-12-14)
+# 원본: k_unslop-workspace/iteration-1/feedback.json
+# 대상: evals/*/files/draft.md 를 스킬로 고친 결과(with_skill)
+items:
+  - id: e1-01
+    mode: mail
+    original: "바뀌는 내용을 미리 살펴보실 수 있도록 온라인 교육 세션을 마련했으며, 고객사 담당자분들을 초대드립니다."
+    revised: "변경 사항을 미리 확인하실 수 있도록 온라인 교육 세션을 마련하여, 담당자님에게 일정 공유드립니다."
+    note: "'초대드립니다'는 어색한 표현. 스킬이 '-드리다 관행'으로 보고 남겼던 항목"
+    category: TERM
+    confidence: high
+  - id: e1-02
+    mode: presentation
+    original: "교육은 필요한 시점에, 실무는 첫 주부터"
+    revised: "필요한 시점에 교육 진행 / 실무는 첫 주부터 시작 (불릿 두 개)"
+    note: "'~에, ~부터' 대구 표어가 가장 대표적인 slop. 동작 명사로 끝내고 나눈다"
+    category: STRUCT
+    confidence: high
+  - id: e1-03
+    mode: report
+    original: "신규 기능 '근무 일정 자동 배정'을 출시함."
+    revised: "신규 기능 '근무 일정 자동 배정' 출시"
+    note: "불릿 끝 '~을 출시함.' → 명사형 종결. presentation p04~p06과 같은 규칙 → common 승격"
+    category: END
+    confidence: high

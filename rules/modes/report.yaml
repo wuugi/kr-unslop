@@ -1,0 +1,27 @@
+# report 모드 규칙 (사내 보고서)
+# 근거: samples/round1/report_feedback.yaml
+# 관찰(round1): 합니다체 서술식 보고서를 그대로 수용. 서술식을 개조식으로 바꾸지 않는다.
+# 스키마: rules/common.yaml 상단 참고
+
+rules:
+  - id: REPORT-COMP-001
+    category: COMP
+    severity: mid
+    action: suggest
+    pattern: "(\\d+월) 시작 계약"
+    suggest: "'1월 시작 계약' → '계약 시작을 1월로' (명사를 쌓은 수식구를 풀어 쓴다)"
+    examples:
+      - {bad: "체험 연장이나 1월 시작 계약을 제안해 이탈을 막습니다.", good: "체험 연장이나 계약 시작을 1월로 제안해 이탈을 막습니다."}
+    source: [r02]
+
+checks:
+  - id: REPORT-COMP-002
+    rule: "시점·대상·동작 명사를 쌓아 만든 수식구('1월 시작 계약', '체험 종료 임박 고객')가 뜻을 흐리면 조사를 넣어 풀어 쓴다. 표 안은 예외."
+    source: [r02]
+
+accepted:
+  - "합니다체 서술식 문장"
+  - "'라벨: 설명' 불릿"
+  - "'~인 셈입니다', '~하는 것이 맞습니다'"
+  - "'제안드립니다', '부탁드립니다'"
+  - "표, 계산식"
