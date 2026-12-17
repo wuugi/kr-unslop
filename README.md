@@ -133,3 +133,7 @@ git push -u origin main
 ```
 
 새 PC에서는 위 "설치" 절차대로 clone합니다.
+
+## 라이선스
+
+[MIT](LICENSE)

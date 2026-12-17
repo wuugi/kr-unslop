@@ -145,3 +145,7 @@ git push -u origin main
 ```
 
 On the new PC, clone it as described in "Installation".
+
+## License
+
+[MIT](LICENSE)
