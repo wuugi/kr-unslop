@@ -109,11 +109,11 @@ python scripts/package.py   # dist/kr-unslop.skill 생성
 ```
 ├── SKILL.md            # 스킬 본체 (Claude가 읽는 지침)
 ├── CLAUDE.md           # 개발 메모: 요구사항, 확정된 판단 기준
-├── rules/              # 규칙 데이터
+├── rules/              # 규칙 데이터 (structure.yaml: 문서 유형별 구조·흐름, 조사 기반)
 ├── scripts/            # scan.py, fix.py, layout.py(단락·줄바꿈), package.py
 ├── tests/              # 규칙 회귀 테스트
 ├── samples/            # 테스트 생성물 + 사용자 지적 기록 (규칙의 근거)
-├── research/           # 모드별 어투 사전 조사 (참고용)
+├── research/           # 모드별 어투·문서 구조 사전 조사 (참고용)
 ├── evals/              # 스킬 비교 평가 케이스 (패키지에서 제외)
 └── dist/               # 업로드용 패키지
 ```
