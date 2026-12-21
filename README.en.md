@@ -4,7 +4,7 @@
 
 A Claude skill that finds and fixes AI-sounding phrasing ("AI slop") in **Korean** business documents, using rule files and scripts instead of eyeballing.
 
-- Five modes: `general` (internal docs, wikis) / `presentation` (slide text) / `report` (internal reports) / `cv` (résumés, cover letters) / `mail` (formal email)
+- Six modes: `general` (internal docs, wikis) / `presentation` (slide text) / `report` (internal reports) / `cv` (résumés, cover letters) / `mail` (formal email) / `ui` (app and web screen copy)
 - Rules live as data in `rules/*.yaml`. Every rule comes from a real user correction on a generated sample (`samples/round*/`), not from the model's own guess about what sounds like AI.
 - Unlike English-only unslop skills, it matches Korean verb endings and particles with regular expressions.
 
@@ -75,7 +75,7 @@ To apply rule changes on claude.ai, repackage and upload again. Organization-wid
 
 ```
 /kr-unslop report draft.md
-/kr-unslop <mode> --- body   (mode = general / presentation / report / cv / mail, e.g. /kr-unslop cv --- career summary …)
+/kr-unslop <mode> --- body   (mode = general / presentation / report / cv / mail / ui, e.g. /kr-unslop cv --- career summary …)
 /kr-unslop mail audit        (paste the email — check only, no rewrite)
 ```
 

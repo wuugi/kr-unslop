@@ -2,7 +2,7 @@
 """k_unslop 스캐너: rules/common.yaml + rules/modes/<mode>.yaml 로 한국어 텍스트를 검사한다.
 
 사용법:
-    py scripts/scan.py <파일> [--mode general|presentation|report|cv|mail] [--json]
+    py scripts/scan.py <파일> [--mode general|presentation|report|cv|mail|ui] [--json]
     type 파일 | py scripts/scan.py - --mode general
 
 출력: 위반 위치(줄:열), 규칙 id, 매치 문자열, 제안. --json 이면 JSON 배열.
@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-MODES = ("general", "presentation", "report", "cv", "mail")
+MODES = ("general", "presentation", "report", "cv", "mail", "ui")
 
 
 def load_rules(mode: str) -> list[dict]:

@@ -1,5 +1,5 @@
 # round7 — 2026-12-20 (Phour 앱 화면 문구, 사용자 직접 수정)
-# 대상: 앱 UI 문구(안내 알약, 사용방법, 시트). mode general로 검토.
+# 대상: 앱 UI 문구(안내 알약, 사용방법, 시트). 처음엔 general로 검토, 2026-12-21 사용자 결정으로 ui 모드(rules/modes/ui.yaml)로 분리.
 # 근거: kr-unslop-round7-phour-ui.md (r7-01~04, 사용자 확정본, r7-03 '보내요' 확정 반영)
 #       + 같은 작업 대화에서 사용자가 지시·선택한 문구 수정 (r7-05~14)
 items:
@@ -141,5 +141,12 @@ accepted:
   - "다른 폰 카메라로 QR을 찍으면 같은 방에 연결돼요."
   - "모델의 kr-unslop 검토(2026-12-19, 11문장 수정)는 사용자가 '일단 이거로'라고만 해 확정 지적이 아니므로 규칙으로 올리지 않음"
 
-open_question:
-  - "앱 화면 문구용 mode(ui)를 따로 만들지, general 안에 앱 화면 문구 checks(UI-*)로 둘지. 기본값: general에 둠 (관찰 1회차). 사용자 확인 대기."
+decisions:
+  - id: r7-15
+    date: 2026-12-21
+    decision: "앱 화면 문구용 mode를 따로 둔다 (사용자: 'ui 모드로 분리해줘'). round7 규칙·checks는 general에서 rules/modes/ui.yaml로 옮겼다. 다른 UX 라이팅 레퍼런스도 조사해 basis: research checks로 추가 (research/research_notes/한국어 문서 모드별 어투/ui.md)."
+    status: applied
+  - id: r7-16
+    date: 2026-12-21
+    decision: "사용자가 '이상한 대치가 발생할 것 같다'며 검증 요청. general에 둔 DIRECT-001이 '고객은 담당자에게, 담당자는 팀장에게 보고합니다'(-에게,)와 보고서 비교문을, PASSIVE-002가 '메일이 예약 시간에 자동으로 보내집니다'를 잡았다. 조치: ui 모드로만 적용, DIRECT-001은 '-에게,' 제외·해요체 '-요' 끝 문장만, PASSIVE-002는 '자동으로'·'내보내-' 제외. 두 문장을 general·ui 오탐 금지 테스트에 넣음."
+    status: applied
