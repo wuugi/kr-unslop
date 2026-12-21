@@ -153,6 +153,66 @@ LAYOUT_CASES = [
 ]
 
 
+# 문서 구조·흐름 (rules/structure.yaml, basis: research): 스키마와 출처 연결 검사
+STRUCT_NOTE = ROOT / "research" / "research_notes" / "문서 구조와 흐름" / "document_structures.md"
+STRUCT_REQUIRED = ("id", "name", "modes", "basis", "signals", "skeleton", "flow", "accepted", "source")
+
+
+def check_structure() -> int:
+    fails = 0
+    data = yaml.safe_load((ROOT / "rules" / "structure.yaml").read_text(encoding="utf-8")) or {}
+    note = STRUCT_NOTE.read_text(encoding="utf-8")
+    rule_ids = set()
+    for f in [ROOT / "rules" / "common.yaml", *sorted((ROOT / "rules" / "modes").glob("*.yaml"))]:
+        d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        rule_ids |= {r["id"] for r in (d.get("rules") or []) + (d.get("checks") or [])}
+    seen = set()
+    items = [("principle", x) for x in data.get("principles") or []] + [("type", x) for x in data.get("types") or []]
+    if not data.get("principles") or not data.get("types"):
+        print("STRUCT principles/types 비어 있음")
+        return 1
+    covered = set()
+    for kind, it in items:
+        sid = it.get("id", "?")
+        need = ("id", "basis", "rule", "source") if kind == "principle" else STRUCT_REQUIRED
+        missing = [k for k in need if not it.get(k)]
+        if missing:
+            fails += 1
+            print(f"STRUCT {sid}: 빠진 키 {missing}")
+            continue
+        if sid in seen or sid in rule_ids:
+            fails += 1
+            print(f"STRUCT {sid}: id 중복")
+        seen.add(sid)
+        if it["basis"] != "research":
+            fails += 1
+            print(f"STRUCT {sid}: basis는 research여야 함 (사용자 지적이 아님)")
+        for src in it["source"]:
+            if f"| {src} |" not in note:
+                fails += 1
+                print(f"STRUCT {sid}: 출처 {src}가 연구 노트 출처 표에 없음")
+        if kind == "type":
+            bad_modes = [m for m in it["modes"] if m not in MODES]
+            if bad_modes:
+                fails += 1
+                print(f"STRUCT {sid}: 없는 mode {bad_modes}")
+            covered |= set(it["modes"])
+            for part in it["skeleton"]:
+                if not (isinstance(part, dict) and part.get("part") and part.get("does")):
+                    fails += 1
+                    print(f"STRUCT {sid}: skeleton 항목은 part·does가 필요함: {part}")
+            for v in it.get("variants") or []:
+                if not (v.get("name") and v.get("order")):
+                    fails += 1
+                    print(f"STRUCT {sid}: variants 항목은 name·order가 필요함: {v}")
+    # 문서 형태가 있는 모드는 유형이 하나 이상 있어야 한다 (ui 화면 문구, cv는 대상 아님)
+    for m in ("general", "report", "mail", "presentation"):
+        if m not in covered:
+            fails += 1
+            print(f"STRUCT mode {m}에 해당하는 문서 유형이 없음")
+    return fails
+
+
 def main() -> int:
     fails = 0
     for text, mode, want, w in LAYOUT_CASES:
@@ -200,6 +260,7 @@ def main() -> int:
     if len(em.find_emojis(src)) != 3 or em.find_emojis(got) or got != "안녕하세요 자료 공유드립니다\n감사합니다.":
         fails += 1
         print(f"EMOJI 제거 실패: {got!r}")
+    fails += check_structure()
     print("OK" if not fails else f"{fails}건 실패")
     return 1 if fails else 0
 
