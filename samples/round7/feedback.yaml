@@ -1,0 +1,51 @@
+# round7 — 2026-12-20 (Phour 앱 화면 문구, 사용자 직접 수정)
+# 대상: 앱 UI 문구(안내 알약, 사용방법, 시트). mode general로 검토.
+# 근거 메모: kr-unslop-round7-phour-ui.md (사용자 확정본, r7-03 '보내요' 확정 반영)
+- id: r7-01
+  original: "받는 폰은 평평하게, 이 폰은 그 위에서 기울여요"
+  revised: "폰 위로 선택한 파일들을 부어주세요."
+  category: [DIRECT, TERM]
+  item: "두 사람(받는 쪽·보내는 쪽)에게 동시에 지시하는 대구 문장은 어색하다. 지금 화면을 보는 사람이 할 일 하나만 부탁형으로 쓴다. 사진·동영상을 따로 부르지 말고 '파일'로 묶는다."
+  rules: [DIRECT-001, UI-001, UI-TERM-001]
+  status: applied
+  confidence: mid
+  note: "중간안 '수신할 폰 위로 선택한 사진, 동영상을 부어주세요.' → 최종안에서 '수신할'과 '사진, 동영상'을 뺌. 앱 UI에서는 '-주세요' 부탁형을 사용자가 직접 씀 (accepted)."
+- id: r7-02
+  original: "사진을 선택하거나, 평평하게 두면 받을 준비가 돼요"
+  revised: "폰을 평평하게 두면 파일을 받을 준비가 돼요."
+  category: LOGIC
+  item: "'A하거나 B하면 C'로 묶어 A(사진 선택)도 C(받을 준비)의 조건처럼 읽혔다. 조건과 결과가 맞지 않는 문장. 서로 다른 동작은 한 문장에 묶지 않는다."
+  rules: [LOGIC-001]
+  status: applied
+  confidence: mid
+  note: "패턴화가 어려워 checks로 둠."
+- id: r7-03
+  original: "잔을 붓듯 폰 윗변을 35° 넘게 숙이면 연결한 폰 모두에 사진을 보내요."
+  revised: "잔을 붓듯이 폰을 기울이면 사진을 보내요."
+  category: [FILL, PASSIVE]
+  item: "사용자 안내에 각도(35°)·부위(윗변)·대상 범위(연결한 폰 모두) 같은 구현 세부를 넣지 않는다. 동작 하나와 결과 하나만."
+  rules: [FILL-002, PASSIVE-002]
+  status: applied
+  confidence: high
+  passive: "중간안 '사진이 보내져요' → 사용자 확정 '사진을 보내요'. 사물 주어 피동 '보내져요'는 앱 화면 문구에서도 어색한 피동으로 고친다 (기존 PASSIVE 판단과 일치)."
+  note: "학습 메모 초안에는 '보내져요 허용'으로 적혀 있었으나 같은 날 사용자가 '보내요'로 확정해 최신 지적을 따른다 (SKILL.md 규칙 학습 5번)."
+- id: r7-04
+  original: "(줄바꿈 없이 여러 문장을 한 줄로 이음)"
+  revised: "문장이 끝나는 위치에서 줄을 바꾼다"
+  category: LAYOUT
+  item: "여러 문장을 한 줄로 이어 붙이지 말고 문장이 끝나는 위치에서 줄을 바꾼다. 앱 안내·시트 설명처럼 좁은 화면에 나가는 문구에 적용."
+  rules: [LINE-001]
+  status: applied
+  confidence: high
+  note: "Phour에서는 문장마다 줄바꿈(<br>, \\n)을 넣고, 한국어 줄바꿈이 단어 중간에서 끊기지 않게 CSS word-break: keep-all을 썼다. 일반 문서 단락은 한 줄에 여러 문장이 정상이라 스캐너 LAY-*로 넣지 않고 checks로 둠."
+
+# 지적하지 않은 문장 (오탐 금지, tests/test_rules.py NEGATIVES에 추가)
+accepted:
+  - "부을 사진을 선택해요 (VERB-004 적용 결과 유지)"
+  - "사진과 영상을 100개까지 선택할 수 있어요"
+  - "한 번 수락하면 그다음부터는 상대가 기울이기만 해도 사진을 바로 받아요."
+  - "30초 동안 응답이 없으면 자동으로 거절돼요 ('자동으로'+처리 동작 분명, 정상)"
+  - "다른 폰 카메라로 QR을 찍으면 같은 방에 연결돼요."
+
+open_question:
+  - "앱 화면 문구용 mode(ui)를 따로 만들지, general 안에 앱 화면 문구 checks(UI-*)로 둘지. 기본값: general에 둠 (관찰 1회차). 사용자 확인 대기."
