@@ -1,0 +1,145 @@
+# round7 — 2026-12-20 (Phour 앱 화면 문구, 사용자 직접 수정)
+# 대상: 앱 UI 문구(안내 알약, 사용방법, 시트). mode general로 검토.
+# 근거: kr-unslop-round7-phour-ui.md (r7-01~04, 사용자 확정본, r7-03 '보내요' 확정 반영)
+#       + 같은 작업 대화에서 사용자가 지시·선택한 문구 수정 (r7-05~14)
+items:
+  - id: r7-01
+    original: "받는 폰은 평평하게, 이 폰은 그 위에서 기울여요"
+    revised: "폰 위로 선택한 파일들을 부어주세요."
+    category: [DIRECT, TERM]
+    item: "두 사람(받는 쪽·보내는 쪽)에게 동시에 지시하는 대구 문장은 어색하다. 지금 화면을 보는 사람이 할 일 하나만 부탁형으로 쓴다. 사진·동영상을 따로 부르지 말고 '파일'로 묶는다."
+    rules: [DIRECT-001, UI-001, UI-TERM-001]
+    status: applied
+    confidence: mid
+    note: "중간안 '수신할 폰 위로 선택한 사진, 동영상을 부어주세요.' → 최종안에서 '수신할'과 '사진, 동영상'을 뺌. 앱 UI에서는 '-주세요' 부탁형을 사용자가 직접 씀 (accepted)."
+  - id: r7-02
+    original: "사진을 선택하거나, 평평하게 두면 받을 준비가 돼요"
+    revised: "폰을 평평하게 두면 파일을 받을 준비가 돼요."
+    category: LOGIC
+    item: "'A하거나 B하면 C'로 묶어 A(사진 선택)도 C(받을 준비)의 조건처럼 읽혔다. 조건과 결과가 맞지 않는 문장. 서로 다른 동작은 한 문장에 묶지 않는다."
+    rules: [LOGIC-001]
+    status: applied
+    confidence: mid
+    note: "패턴화가 어려워 checks로 둠."
+  - id: r7-03
+    original: "잔을 붓듯 폰 윗변을 35° 넘게 숙이면 연결한 폰 모두에 사진을 보내요."
+    revised: "잔을 붓듯이 폰을 기울이면 사진을 보내요."
+    category: [FILL, PASSIVE]
+    item: "사용자 안내에 각도(35°)·부위(윗변)·대상 범위(연결한 폰 모두) 같은 구현 세부를 넣지 않는다. 동작 하나와 결과 하나만."
+    rules: [FILL-002, PASSIVE-002]
+    status: applied
+    confidence: high
+    passive: "중간안 '사진이 보내져요' → 사용자 확정 '사진을 보내요'. 사물 주어 피동 '보내져요'는 앱 화면 문구에서도 어색한 피동으로 고친다 (기존 PASSIVE 판단과 일치)."
+    note: "학습 메모 초안에는 '보내져요 허용'으로 적혀 있었으나 같은 날 사용자가 '보내요'로 확정해 최신 지적을 따른다 (SKILL.md 규칙 학습 5번)."
+  - id: r7-04
+    original: "(줄바꿈 없이 여러 문장을 한 줄로 이음)"
+    revised: "문장이 끝나는 위치에서 줄을 바꾼다"
+    category: LAYOUT
+    item: "여러 문장을 한 줄로 이어 붙이지 말고 문장이 끝나는 위치에서 줄을 바꾼다. 앱 안내·시트 설명처럼 좁은 화면에 나가는 문구에 적용."
+    rules: [LINE-001]
+    status: applied
+    confidence: high
+    note: "Phour에서는 문장마다 줄바꿈(<br>, \\n)을 넣고, 한국어 줄바꿈이 단어 중간에서 끊기지 않게 CSS word-break: keep-all을 썼다. 일반 문서 단락은 한 줄에 여러 문장이 정상이라 스캐너 LAY-*로 넣지 않고 checks로 둠."
+
+  # ── 같은 Phour 작업 중 대화로 준 문구 수정 (2026-12-19~20, 사용자 지시·선택) ──
+  - id: r7-05
+    original: "폰을 기울여 사진을 부어요 (첫 화면 문구)"
+    revised: "Phour"
+    category: [SLOGAN, UI]
+    item: "첫 화면에 동작을 풀어 쓴 슬로건을 두지 않고 앱 이름만 둔다. 슬로건은 아이콘 작업 때 따로 정한다."
+    rules: [UI-002]
+    status: applied
+    confidence: high
+  - id: r7-06
+    original: "(홈 화면 본문에 사용 설명문을 나열)"
+    revised: "'사용방법' 버튼을 누르면 설명을 모달로 보여 준다"
+    category: [STRUCT, UI]
+    item: "홈 화면에 설명문을 늘어놓지 않는다. 설명은 '사용방법' 버튼 뒤 모달로 옮기고, 화면에는 지금 할 일만 남긴다."
+    rules: [UI-002]
+    status: applied
+    confidence: high
+  - id: r7-07
+    original: "항상 받기 기기"
+    revised: "즐겨찾기 기기 (이후 r7-10에서 '즐겨찾기 친구')"
+    category: [TERM, UI]
+    item: "설정을 동작으로 풀어 쓴 이름('항상 받기 기기') 대신 앱에서 익숙한 용어('즐겨찾기')로 부른다."
+    rules: [UI-TERM-002]
+    status: applied
+    confidence: high
+  - id: r7-08
+    original: "붓기 시작 (첫 화면 버튼)"
+    revised: "시작"
+    category: [TERM, UI]
+    item: "받는 사람도 누르는 버튼에 보내는 쪽 동작('붓기')을 붙이면 어색하다. 누구나 누르는 버튼은 모두에게 맞는 말('시작')로 쓴다."
+    rules: [UI-003]
+    status: applied
+    confidence: high
+  - id: r7-09
+    original:
+      - "아직 연결하지 않았어요"
+      - "근처에 다른 사람이 아직 없어요. 상대도 붓기 시작을 눌러야 목록에 표시돼요."
+      - "핫스팟에 연결했을 때처럼 같은 Wi‑Fi로 인식되지 않으면, 한 사람이 코드를 만들고 다른 사람이 같은 코드를 입력해요."
+    revised:
+      - "연결하는 중이에요"
+      - "근처에 Phour를 연 사람이 없어요"
+      - "같은 코드를 입력한 기기끼리 연결돼요"
+    category: [UI, LEN]
+    item: "목록 아래 상태 설명은 한 줄로 줄인다. 조건·예외 설명(핫스팟일 때처럼 …)은 빼고 지금 상태와 필요한 조건 하나만 쓴다. 바뀐 버튼 이름('붓기 시작')을 가리키는 낡은 안내가 남지 않게 한다."
+    rules: [UI-004]
+    status: applied
+    confidence: mid
+    note: "모델이 낸 세 안 중 사용자가 '1번 짧게'를 고름. 수정 문장은 모델 제안이라 확신도 mid."
+  - id: r7-10
+    original: "함께 붓는 친구 (원본 'Your fellow pourers' 직역)"
+    revised: "즐겨찾기 친구"
+    category: [TERM, TRANSLATION, UI]
+    item: "원문 영어 표현을 옮긴 이름은 무슨 목록인지 드러나지 않는다. 실제 기능(수락 없이 바로 받는 기기)이 보이는 익숙한 용어로 부른다."
+    rules: [UI-TERM-002]
+    status: applied
+    confidence: high
+    note: "사용자가 '원래 의도된 단어인가?'로 지적, 모델 제안 3개 중 '즐겨찾기 친구'를 고름."
+  - id: r7-11
+    original: "즐겨찾기 기기로 추가하고 다음부터 바로 받기 (수락 화면 체크 문구)"
+    revised: "즐겨찾기 친구로 추가하고 다음부터 바로 받기"
+    category: [TERM]
+    item: "같은 기능을 화면마다 다르게 부르지 않는다. 목록 이름을 '즐겨찾기 친구'로 정했으면 체크 문구도 '친구'로 맞춘다."
+    rules: [UI-TERM-002, TERM-CONSIST]
+    status: applied
+    confidence: high
+  - id: r7-12
+    original: "받는 쪽은 처음 한 번만 수락해요"
+    revised: "받는 쪽에서 수락해요 / 수락하면 앱을 닫기 전까지는 묻지 않고 바로 받아요."
+    category: [FACT, UI]
+    item: "안내 문구가 실제 동작과 다르면 안 된다. 즐겨찾기가 아니면 다시 열 때 또 묻는데 '처음 한 번만'이라고 써서 사용자가 지적했다. '처음 한 번만', '항상', '자동으로' 같은 범위 표현은 실제 동작으로 확인하고 쓴다."
+    rules: [UI-005, FACT-001]
+    status: applied
+    confidence: high
+    note: "사용자는 틀린 점만 지적했고 수정 문장은 모델이 동작에 맞춰 씀."
+  - id: r7-13
+    original: "받는 사진은 버리거나 모두 저장해요."
+    revised: "받은 사진은 저장 여부를 결정할 수 있어요."
+    category: [UI, TENSE]
+    item: "버튼 이름(버리기·모두 저장)을 그대로 이어 쓴 안내 대신 사용자가 고를 수 있다는 사실을 쓴다. 이미 받은 대상은 '받은'으로 쓴다."
+    rules: [UI-006]
+    status: applied
+    confidence: high
+  - id: r7-14
+    original: "즐겨찾기 친구로 추가하면 다음에 열어도 바로 받아요."
+    revised: "즐겨찾기 친구로 추가하면 이후 수락하지 않아도 받을 수 있어요."
+    category: [UI, VAGUE]
+    item: "'바로 받아요'는 무엇이 빠지는지 모호하다. 생략되는 절차(수락)를 밝혀 '수락하지 않아도 받을 수 있어요'로 쓴다. '다음에 열어도'는 '이후'로 줄인다."
+    rules: [UI-005]
+    status: applied
+    confidence: high
+
+# 지적하지 않은 문장 (오탐 금지, tests/test_rules.py NEGATIVES에 추가)
+accepted:
+  - "부을 사진을 선택해요 (VERB-004 적용 결과 유지)"
+  - "사진과 영상을 100개까지 선택할 수 있어요"
+  - "한 번 수락하면 그다음부터는 상대가 기울이기만 해도 사진을 바로 받아요."
+  - "30초 동안 응답이 없으면 자동으로 거절돼요 ('자동으로'+처리 동작 분명, 정상)"
+  - "다른 폰 카메라로 QR을 찍으면 같은 방에 연결돼요."
+  - "모델의 kr-unslop 검토(2026-12-19, 11문장 수정)는 사용자가 '일단 이거로'라고만 해 확정 지적이 아니므로 규칙으로 올리지 않음"
+
+open_question:
+  - "앱 화면 문구용 mode(ui)를 따로 만들지, general 안에 앱 화면 문구 checks(UI-*)로 둘지. 기본값: general에 둠 (관찰 1회차). 사용자 확인 대기."
