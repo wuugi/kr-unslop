@@ -4,7 +4,7 @@
 
 한국어 업무 문서에서 AI가 작성한 티가 나는 어색한 표현(AI slop)을 규칙 파일과 스크립트로 검출하고 교정하는 Claude 스킬입니다.
 
-- 모드 5개: `general`(일반 문서) / `presentation`(발표 장표) / `report`(보고서) / `cv`(이력서·자기소개서) / `mail`(공식 이메일)
+- 모드 6개: `general`(일반 문서) / `presentation`(발표 장표) / `report`(보고서) / `cv`(이력서·자기소개서) / `mail`(공식 이메일) / `ui`(앱·웹 화면 문구)
 - 규칙은 `rules/*.yaml`에 데이터로 관리합니다. 모든 규칙은 실제 샘플에 대한 사용자 지적을 근거로 작성했습니다 (`samples/round*/`).
 - 기존 영어 전용 unslop 스킬과 달리, 한국어 어미·조사 변화를 정규식으로 검출합니다.
 
@@ -63,7 +63,7 @@ claude.ai에 수정 사항을 반영하려면 규칙 수정 후 다시 패키징
 
 ```
 /kr-unslop report 보고서초안.md
-/kr-unslop <mode> --- 본문   (mode = general / presentation / report / cv / mail. 예: /kr-unslop cv --- 경력기술서 …)
+/kr-unslop <mode> --- 본문   (mode = general / presentation / report / cv / mail / ui. 예: /kr-unslop cv --- 경력기술서 …)
 /kr-unslop mail audit        (메일 텍스트 붙여넣기 — 점검만)
 ```
 

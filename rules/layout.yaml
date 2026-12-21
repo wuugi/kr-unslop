@@ -15,3 +15,4 @@ modes:
   report:       {para_max_sentences: 5, bullet_max_depth: 2}   # 제안은 4문장이었으나 사용자가 수용한 round2 보고서에 5문장 단락이 있어 5로 둠
   cv:           {para_max_sentences: 4, bullet_max_width: 130}
   presentation: {slide_max_bullets: 6, bullet_max_width: 70}
+  ui:           {line_max_sentences: 1}   # 화면 문구는 문장마다 줄을 바꾼다 (r7-04)

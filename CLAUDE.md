@@ -1,6 +1,6 @@
 # k_unslop — 한국어 AI slop 점검·교정 스킬
 
-스킬 이름(SKILL.md `name`)은 `kr-unslop`(구 k-unslop, 2026-12-16 변경), 호출은 `/kr-unslop` 또는 `/kr-unslop <mode> --- 본문` (mode 5종 모두). claude.ai 업로드 규칙상 이름에 밑줄을 쓸 수 없어 하이픈으로 정했다. 폴더·저장소 이름은 `k_unslop`이어도 되지만, Claude Code에 설치할 때 스킬 폴더 이름은 `kr-unslop`으로 한다.
+스킬 이름(SKILL.md `name`)은 `kr-unslop`(구 k-unslop, 2026-12-16 변경), 호출은 `/kr-unslop` 또는 `/kr-unslop <mode> --- 본문` (mode 6종 모두). claude.ai 업로드 규칙상 이름에 밑줄을 쓸 수 없어 하이픈으로 정했다. 폴더·저장소 이름은 `k_unslop`이어도 되지만, Claude Code에 설치할 때 스킬 폴더 이름은 `kr-unslop`으로 한다.
 
 ## 목적
 한국어 문서에서 AI가 반복해서 만드는 어색한 표현(slop)을 찾아내고, 목적에 맞는 자연스러운 표현으로 바꾼다.
@@ -46,6 +46,7 @@
 | report | 보고서 |
 | cv | 이력서 |
 | mail | 공식 이메일 |
+| ui | 앱·웹 화면 문구 (버튼, 안내, 시트, 토스트). 2026-12-21 사용자 결정으로 general에서 분리 |
 
 공통 slop 규칙은 모든 모드에 적용하고, 어투·종결어미·문장 길이 규칙은 모드별로 둔다.
 
@@ -75,7 +76,7 @@ k_unslop/
 ## 완료 기준
 - 사용자가 지적한 slop 전부가 rules/에 규칙으로 존재하고 tests/로 검증된다.
 - `scan.py`가 샘플 문서에서 지적된 위치를 모두 잡는다.
-- 5개 모드 각각에 조사 결과 기반 어투 규칙이 있다.
+- 6개 모드 각각에 조사 결과 기반 어투 규칙이 있다.
 
 ## 진행 순서
 1. /deep-research로 5개 모드 어투 조사 → `research/`

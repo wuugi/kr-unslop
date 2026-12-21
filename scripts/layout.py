@@ -11,6 +11,7 @@
   LAY-DEPTH-001 불릿 깊이 초과 (report)
   LAY-SLIDE-001 슬라이드당 불릿 수 초과 (presentation)
   LAY-LEN-001   불릿 한 줄 길이 초과 (presentation, cv)
+  LAY-LINE-001  한 줄에 문장 2개 이상 (ui: 화면 문구는 문장마다 줄바꿈)
 렌더링 후 화면 줄바꿈과 시각 배치는 텍스트에 없으므로 볼 수 없다.
 """
 from __future__ import annotations
@@ -138,6 +139,17 @@ def check(text: str, mode: str, max_width: int | None = None) -> list[dict]:
             if mm and width(mm.group(3)) > bw:
                 hits.append(_hit(i, "LAY-LEN-001", "low", mm.group(3)[:20],
                                  f"불릿 한 줄이 {width(mm.group(3))}칸 (기준 {bw}칸, 한글 2칸). 두 줄로 넘어가면 항목을 나눈다"))
+    # 한 줄 문장 수 (ui: 화면 문구는 문장 끝에서 줄을 바꾼다, r7-04)
+    lm = m.get("line_max_sentences")
+    if lm:
+        for i, l in enumerate(lines, 1):
+            body = BULLET.match(l).group(3) if BULLET.match(l) else l
+            if body.lstrip().startswith("|"):
+                continue
+            n = len(re.findall(r"(?<![0-9])[.!?](?=\s+\S)", body.strip())) + 1
+            if n > lm:
+                hits.append(_hit(i, "LAY-LINE-001", "low", body.strip()[:20],
+                                 f"한 줄에 문장 {n}개. 화면 문구는 문장이 끝나는 위치에서 줄을 바꾼다 (\\n, <br>)"))
     # 줄 너비 (글자수 제한 칸)
     if max_width:
         for i, l in enumerate(lines, 1):
