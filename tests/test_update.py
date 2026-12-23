@@ -32,6 +32,45 @@ assert update.parse_version("1.10.3-rc1") == (1, 10, 3)
 assert update.parse_version("abc") is None
 assert update.parse_version("0.10.0") > update.parse_version("0.9.0")  # 문자열 비교면 틀리는 경우
 
+# 릴리스 페이지 리다이렉트 주소 해석 (API 한도 회피)
+r = update.release_from_location("https://github.com/wuugi/kr-unslop/releases/tag/v0.3.1")
+assert r == {"tag": "v0.3.1", "url": "https://github.com/wuugi/kr-unslop/releases/tag/v0.3.1",
+             "asset": "https://github.com/wuugi/kr-unslop/releases/download/v0.3.1/kr-unslop.skill"}, r
+assert update.release_from_location("/wuugi/kr-unslop/releases/tag/v1.2.3")["tag"] == "v1.2.3"  # 상대 주소
+for bad in ("https://github.com/wuugi/kr-unslop/releases", "https://evil.example/wuugi/kr-unslop/releases/tag/v9.9.9",
+            "https://github.com/other/repo/releases/tag/v9.9.9", None):
+    try:
+        update.release_from_location(bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(bad)
+assert r["asset"].startswith(update.ASSET_PREFIX)
+
+# API 먼저, 실패하면 페이지로, 둘 다 실패 → 두 사유를 함께
+real_page, real_api, real_latest = update.latest_from_page, update.latest_from_api, update.latest_release
+
+
+def fail(msg):
+    def f():
+        raise OSError(msg)
+    return f
+
+
+update.latest_from_api = lambda: {"tag": "v1.0.0", "url": "api", "asset": None}
+update.latest_from_page = lambda: {"tag": "v2.0.0", "url": "page", "asset": None}
+assert real_latest()["url"] == "api"  # API가 되면 API 결과
+update.latest_from_api = fail("rate limit")
+assert real_latest()["url"] == "page"  # API가 한도 초과면 릴리스 페이지
+update.latest_from_page = fail("page down")
+try:
+    real_latest()
+except RuntimeError as e:
+    assert "page down" in str(e) and "rate limit" in str(e), e
+else:
+    raise AssertionError("둘 다 실패하면 RuntimeError")
+update.latest_from_page, update.latest_from_api = real_page, real_api
+
 # check: 최신 릴리스 비교
 update.CACHE = Path(tempfile.gettempdir()) / "kr-unslop-update-test.json"
 for tag, expect in (("v9.0.0", "UPDATE_AVAILABLE"), ("v0.0.1", "UP_TO_DATE"), (f"v{update.local_version()}", "UP_TO_DATE")):
