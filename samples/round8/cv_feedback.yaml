@@ -1,0 +1,16 @@
+# round8 — 2026-12-23 (cv 모드, 경력기술서 사용자 직접 수정)
+items:
+  - id: r8-01
+    original: "현장에서 사용하는 도구를 만드는 일을 하고 있습니다"
+    revised: "성공적인 영업 결과를 이끌어내기 위한 환경을 조성하였습니다"
+    category: FILL
+    item: "'도구를 만드는 일' 표현은 AI틱하다."
+    rules: [CV-FILL-001]
+    status: applied
+  - id: r8-02
+    original: "새 기준의 정착"
+    revised: "매출 KPI 달성 이벤트 관리"
+    category: ABST
+    item: "추상 라벨은 AI틱하다. 실제 업무명을 쓴다."
+    rules: [CV-ABST-001]
+    status: applied
