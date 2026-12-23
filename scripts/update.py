@@ -5,6 +5,10 @@
   python scripts/update.py apply                       # 갱신 (git clone 설치는 git pull, 그 외는 릴리스 패키지로 덮어쓰기)
 
 check 출력 첫 단어: UPDATE_AVAILABLE | UP_TO_DATE | CHECK_FAILED
+
+최신 릴리스는 먼저 릴리스 페이지(github.com/<repo>/releases/latest)가 넘겨주는 태그 주소로 확인한다.
+GitHub API는 로그인 없이 같은 IP에서 시간당 60회만 받아 회사 네트워크에서 '한도 초과'가 나기 쉬워서,
+API는 페이지로 확인하지 못했을 때만 쓴다.
 """
 import argparse
 import io
@@ -14,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -22,6 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME = "kr-unslop"
 REPO = "wuugi/kr-unslop"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
+PAGE = f"https://github.com/{REPO}/releases/latest"
+TAG_URL = re.compile(rf"^https://github\.com/{re.escape(REPO)}/releases/tag/([^/?#]+)$")
+REDIRECTS = (301, 302, 303, 307, 308)
 ASSET_NAME = "kr-unslop.skill"
 ASSET_PREFIX = f"https://github.com/{REPO}/releases/download/"
 CACHE = Path(tempfile.gettempdir()) / "kr-unslop-update-check.json"
@@ -48,10 +57,57 @@ def fetch(url, limit=MAX_BYTES):
     return data
 
 
-def latest_release():
-    rel = json.loads(fetch(API))
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # 리다이렉트를 따라가지 않고 Location 헤더만 읽는다
+
+
+def release_from_location(location):
+    """릴리스 페이지가 넘겨준 주소(…/releases/tag/v0.3.1)에서 태그와 패키지 주소를 만든다."""
+    url = urllib.parse.urljoin(PAGE, location or "")
+    m = TAG_URL.match(url)
+    if not m:  # 릴리스가 없으면 /releases 로 넘어간다
+        raise ValueError(f"최신 릴리스 주소를 읽을 수 없음: {url}")
+    raw = m.group(1)
+    return {
+        "tag": urllib.parse.unquote(raw),
+        "url": f"https://github.com/{REPO}/releases/tag/{raw}",
+        "asset": f"{ASSET_PREFIX}{raw}/{ASSET_NAME}",
+    }
+
+
+def latest_from_page():
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(PAGE, headers={"User-Agent": "kr-unslop-update"}, method="HEAD")
+    try:
+        with opener.open(req, timeout=10) as r:
+            location = r.headers.get("Location")
+    except urllib.error.HTTPError as e:
+        if e.code not in REDIRECTS:
+            raise
+        location = e.headers.get("Location")
+    return release_from_location(location)
+
+
+def latest_from_api():
+    try:
+        rel = json.loads(fetch(API))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            raise RuntimeError(f"GitHub API 요청 한도 초과일 수 있음 (HTTP {e.code}). 1시간쯤 뒤 다시 시도") from e
+        raise
     asset = next((a["browser_download_url"] for a in rel.get("assets", []) if a.get("name") == ASSET_NAME), None)
     return {"tag": rel["tag_name"], "url": rel["html_url"], "asset": asset}
+
+
+def latest_release():
+    try:
+        return latest_from_page()
+    except Exception as page_err:  # 페이지로 못 읽으면 API로 한 번 더
+        try:
+            return latest_from_api()
+        except Exception as api_err:
+            raise RuntimeError(f"릴리스 페이지: {page_err} / API: {api_err}") from api_err
 
 
 def check(cached=False):
@@ -127,7 +183,12 @@ def apply():
             print("릴리스에 올바른 kr-unslop.skill이 없어 갱신하지 않았습니다.")
             return 1
         # shortcut: 새 패키지에서 빠진 옛 파일은 지우지 않는다. 쌓이면 폴더를 지우고 다시 설치한다.
-        n = extract(fetch(res["asset"]), ROOT)
+        try:
+            data = fetch(res["asset"])
+        except Exception as e:
+            print(f"릴리스 패키지를 받지 못해 갱신하지 않았습니다 ({res['asset']}): {e}")
+            return 1
+        n = extract(data, ROOT)
         print(f"{n}개 파일을 덮어썼습니다.")
     try:
         CACHE.unlink()
