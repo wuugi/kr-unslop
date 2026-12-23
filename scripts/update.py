@@ -6,9 +6,9 @@
 
 check 출력 첫 단어: UPDATE_AVAILABLE | UP_TO_DATE | CHECK_FAILED
 
-최신 릴리스는 먼저 릴리스 페이지(github.com/<repo>/releases/latest)가 넘겨주는 태그 주소로 확인한다.
-GitHub API는 로그인 없이 같은 IP에서 시간당 60회만 받아 회사 네트워크에서 '한도 초과'가 나기 쉬워서,
-API는 페이지로 확인하지 못했을 때만 쓴다.
+최신 릴리스는 먼저 GitHub API로 확인한다. API는 로그인 없이 같은 IP에서 시간당 60회만 받아
+회사 네트워크에서 '한도 초과'(403/429)가 나기 쉽다. 그때는 릴리스 페이지(github.com/<repo>/releases/latest)가
+넘겨주는 태그 주소로 다시 확인한다. API가 다른 이유로 실패해도 페이지로 한 번 더 확인한다.
 """
 import argparse
 import io
@@ -94,7 +94,7 @@ def latest_from_api():
         rel = json.loads(fetch(API))
     except urllib.error.HTTPError as e:
         if e.code in (403, 429):
-            raise RuntimeError(f"GitHub API 요청 한도 초과일 수 있음 (HTTP {e.code}). 1시간쯤 뒤 다시 시도") from e
+            raise RuntimeError(f"GitHub API 요청 한도 초과일 수 있음 (HTTP {e.code})") from e
         raise
     asset = next((a["browser_download_url"] for a in rel.get("assets", []) if a.get("name") == ASSET_NAME), None)
     return {"tag": rel["tag_name"], "url": rel["html_url"], "asset": asset}
@@ -102,12 +102,12 @@ def latest_from_api():
 
 def latest_release():
     try:
-        return latest_from_page()
-    except Exception as page_err:  # 페이지로 못 읽으면 API로 한 번 더
+        return latest_from_api()
+    except Exception as api_err:  # 한도 초과 등으로 API가 실패하면 릴리스 페이지로 한 번 더
         try:
-            return latest_from_api()
-        except Exception as api_err:
-            raise RuntimeError(f"릴리스 페이지: {page_err} / API: {api_err}") from api_err
+            return latest_from_page()
+        except Exception as page_err:
+            raise RuntimeError(f"API: {api_err} / 릴리스 페이지: {page_err}. 1시간쯤 뒤 다시 시도") from page_err
 
 
 def check(cached=False):

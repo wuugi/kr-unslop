@@ -47,7 +47,7 @@ for bad in ("https://github.com/wuugi/kr-unslop/releases", "https://evil.example
         raise AssertionError(bad)
 assert r["asset"].startswith(update.ASSET_PREFIX)
 
-# 페이지 실패 → API로, 둘 다 실패 → 두 사유를 함께
+# API 먼저, 실패하면 페이지로, 둘 다 실패 → 두 사유를 함께
 real_page, real_api, real_latest = update.latest_from_page, update.latest_from_api, update.latest_release
 
 
@@ -57,10 +57,12 @@ def fail(msg):
     return f
 
 
-update.latest_from_page = fail("page down")
-update.latest_from_api = lambda: {"tag": "v1.0.0", "url": "u", "asset": None}
-assert real_latest()["tag"] == "v1.0.0"
+update.latest_from_api = lambda: {"tag": "v1.0.0", "url": "api", "asset": None}
+update.latest_from_page = lambda: {"tag": "v2.0.0", "url": "page", "asset": None}
+assert real_latest()["url"] == "api"  # API가 되면 API 결과
 update.latest_from_api = fail("rate limit")
+assert real_latest()["url"] == "page"  # API가 한도 초과면 릴리스 페이지
+update.latest_from_page = fail("page down")
 try:
     real_latest()
 except RuntimeError as e:
