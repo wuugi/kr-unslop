@@ -30,7 +30,7 @@ pip install -r "$env:USERPROFILE\.claude\skills\kr-unslop\requirements.txt"
 
 #### 업데이트
 
-Claude Code에서 `/kr-unslop update`를 실행하면 최신 릴리스를 확인하고, 새 버전이 있으면 승인을 받은 뒤 갱신합니다. 교정을 마칠 때도 하루 한 번 새 버전을 확인해 알려 주며, 자동으로 갱신하지는 않습니다.
+Claude Code에서 `/kr-unslop update`를 실행하면 최신 릴리스를 확인하고, 새 버전이 있으면 바로 갱신합니다. 교정을 마칠 때도 하루 한 번 새 버전을 확인해 알려 주며, 자동으로 갱신하지는 않습니다.
 
 - `git clone`으로 설치한 경우 `git pull --ff-only`로 갱신합니다. 수정 중인 파일이 있으면 갱신하지 않습니다.
 - `.skill` 패키지를 풀어 설치한 경우 릴리스의 `kr-unslop.skill`로 파일을 덮어씁니다.

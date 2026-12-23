@@ -65,9 +65,9 @@ compatibility: Python 3.9+ 와 PyYAML 필요 (scripts/scan.py, scripts/fix.py)
 `kr-unslop` 다음에 `update` 한 단어만 오면 교정이 아니라 업데이트 명령이다. 본문 교정이면 `update`가 첫 단어여도 `---`로 구분된 요청은 교정으로 읽는다.
 
 1. 새 버전 확인: `python scripts/update.py check` → 첫 단어가 `UPDATE_AVAILABLE`, `UP_TO_DATE`, `CHECK_FAILED` 중 하나다.
-2. `UPDATE_AVAILABLE`이면 현재 버전, 새 버전, 릴리스 주소를 보여 주고 **갱신해도 되는지 사용자에게 묻는다.** 승인 전에는 갱신하지 않는다.
-3. 승인하면 `python scripts/update.py apply`를 실행한다. `.git` 폴더가 있는 설치는 `git pull --ff-only`, 없는 설치(`.skill` 업로드·압축 해제)는 릴리스의 `kr-unslop.skill`로 덮어쓴다. 수정 중인 파일이 있으면 갱신하지 않고 알린다.
-4. 결과(`UPDATED a -> b` 또는 실패 사유)를 그대로 보고하고, 새 규칙은 다음 호출부터 적용된다고 알린다.
+2. `UPDATE_AVAILABLE`이면 **되묻지 않고 바로 갱신한다.** `update` 요청 자체가 승인이다.
+3. `python scripts/update.py apply`를 실행한다. `.git` 폴더가 있는 설치는 `git pull --ff-only`, 없는 설치(`.skill` 업로드·압축 해제)는 릴리스의 `kr-unslop.skill`로 덮어쓴다. 수정 중인 파일이 있으면 갱신하지 않고 알린다.
+4. 결과(`UPDATED a -> b` 또는 실패 사유)를 릴리스 주소와 함께 그대로 보고하고, 새 규칙은 다음 호출부터 적용된다고 알린다.
 5. `UP_TO_DATE`이면 현재 버전만 알린다. `CHECK_FAILED`이면 사유를 알리고 네트워크 확인 후 다시 시도하라고 안내한다.
 
 **교정 때의 알림**: 교정 결과를 보고한 뒤 `python scripts/update.py check --cached`를 한 번 실행한다. 하루 1회만 조회하고 실패하면 아무것도 출력하지 않는다. `UPDATE_AVAILABLE`이 나오면 보고 맨 끝에 한 줄만 덧붙인다 (예: `새 버전 0.3.0이 있습니다. /kr-unslop update로 갱신할 수 있습니다.`). 자동으로 갱신하지 않는다.
