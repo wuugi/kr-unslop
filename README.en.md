@@ -42,7 +42,7 @@ Restart Claude Code, then call it with `/kr-unslop`. Claude also uses it on requ
 
 #### Updating
 
-Run `/kr-unslop update` in Claude Code. It checks the latest release and, if there is a newer one, asks for your approval before updating. After each correction it also checks once a day and tells you about a new version, but it never updates on its own.
+Run `/kr-unslop update` in Claude Code. It checks the latest release and, if there is a newer one, updates right away. After each correction it also checks once a day and tells you about a new version, but it never updates on its own.
 
 - A `git clone` install updates with `git pull --ff-only`. It refuses to update while you have uncommitted changes.
 - An install unpacked from the `.skill` package is overwritten with the release's `kr-unslop.skill`.
