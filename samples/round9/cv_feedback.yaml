@@ -1,0 +1,59 @@
+# round9 — 2026-12-26 (cv 모드, 국문 이력서)
+# r9-01은 사용자 직접 지적. r9-02~08은 모델 수정안을 사용자가 검토하고 규칙 반영을 요청.
+items:
+  - id: r9-01
+    original: "직접 실행"
+    revised: "자동화 도구 구축"
+    category: ABST
+    item: "사용자 직접 지적: 이력서에 '직접 실행'이라는 단어가 이상하다."
+    rules: [CV-LABEL-002, CV-JUDGE-001]
+    status: applied
+  - id: r9-02
+    original: "데이터 기반 판단 / 기반 구축"
+    revised: "데이터 분석 / 대상 시스템 이름"
+    category: ABST
+    item: "태도·추상 라벨을 업무명으로 바꿈."
+    rules: [CV-LABEL-002, CV-JUDGE-001]
+    status: applied
+  - id: r9-03
+    original: "리스크 감소 / 사용자 경험 개선 / 문제 규명"
+    revised: "대응한 이슈·안내·오류의 이름"
+    category: ABST
+    item: "효과만 말하는 라벨을 다룬 대상으로 바꿈."
+    rules: [CV-LABEL-002, CV-JUDGE-001]
+    status: applied
+  - id: r9-04
+    original: "할인 이력 관리: ~ 기록이 남도록 해 이력 관리 가능"
+    revised: "할인 이력 관리: ~을 기록으로 남겨 추적"
+    category: FILL
+    item: "라벨 되풀이와 돌려 쓴 가능 표현."
+    rules: [CV-ECHO-001, CV-ENABLE-001]
+    status: applied
+  - id: r9-05
+    original: "위 프로젝트 참고"
+    revised: "대표 결과 한 줄"
+    category: FILL
+    item: "다른 칸으로 넘기지 않고 결과를 쓴다."
+    rules: [CV-REF-001]
+    status: applied
+  - id: r9-06
+    original: "~ 해결하기 위해 제작. ~ 해소가 목적"
+    revised: "~ 않아 제작"
+    category: FILL
+    item: "목적을 두 번 설명."
+    rules: [CV-PURPOSE-001]
+    status: applied
+  - id: r9-07
+    original: "피드백 체계: 평가 기준과 로직 구축"
+    revised: "피드백 체계: 평가 기준과 로직을 기획하고, 평가 결과를 피드백하는 체계를 구축"
+    category: FILL
+    item: "라벨이 약속한 내용이 본문에 없었음."
+    rules: [CV-MATCH-001]
+    status: applied
+  - id: r9-08
+    original: "핵심 역량 칸 (모든 줄이 경력·프로젝트와 중복)"
+    revised: "칸 삭제"
+    category: FILL
+    item: "삭제 제안을 사용자가 승인."
+    rules: [CV-DUP-001]
+    status: applied
