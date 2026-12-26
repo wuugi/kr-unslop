@@ -1,0 +1,10 @@
+# round10 — 2026-12-26 (cv 모드, 국문 이력서 칸 제목)
+items:
+  - id: r10-01
+    original: "문제 해결 프로젝트"
+    revised: "주요 프로젝트"
+    category: ABST
+    item: "사용자 직접 지적: '문제 해결 프로젝트' 말고 그냥 '주요 프로젝트'로 한다. 단어 치환이 아니라 칸 제목의 구조로 학습하도록 요청."
+    note: "round9 작업 때 이 제목을 정상 문장 테스트에 넣었으나 이번 지적으로 뒤집음."
+    rules: [CV-SECTION-001, CV-SECTION-002]
+    status: applied
